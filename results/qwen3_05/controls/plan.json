@@ -1,0 +1,13 @@
+{
+  "pairs": 48,
+  "amplitude": 1.5,
+  "bits": 2,
+  "mix": {
+    "norm2_48": 0.0,
+    "lift2_48": 0.5,
+    "grad2_48": 1.0
+  },
+  "seed": 5319,
+  "groups": 1024,
+  "description": "Half of the real Fourier coordinates at two bits per coefficient"
+}

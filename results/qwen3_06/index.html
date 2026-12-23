@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replacing attention in layer 16 · Lattice Brain 06</title>
+<style>
+:root{--ink:#112f40;--muted:#486173;--teal:#00776f;--orange:#ac4819;--line:#d5e0df;--ice:#e8f4f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f1f5f3;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,93%);margin:38px auto 64px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,5vw,60px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+h2{font-size:19px;letter-spacing:-.02em}
+p{color:var(--muted);max-width:90ch}
+small,.eyebrow{font:600 12px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+section,.stats{padding:21px;border:1px solid var(--line);border-radius:15px;background:white;margin-top:16px}
+.stats{background:var(--ink);color:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stats small{color:#92e0d1}
+.stats p{color:#d5e3eb;font-size:13px;margin-top:4px}
+.stats strong{display:block;font:normal 35px/1.2 Georgia,serif;margin:5px 0}
+select{font:inherit;font-weight:600;background:white;color:var(--ink);border:1px solid #8da7a9;padding:7px 10px;border-radius:7px}
+label,.hint,.note,footer{font-size:13px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0;white-space:nowrap}
+td,th{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tr.focus{background:var(--ice);color:#005d58;font-weight:650}
+.hint{margin-top:7px}
+.note{padding:12px 15px;border-left:3px solid var(--teal);background:#f1f8f6;margin-top:12px;max-width:none}
+a{color:var(--teal)}
+footer{padding:20px 4px;line-height:1.75}
+@media(max-width:740px){
+  main{margin-top:18px}
+  .stats{grid-template-columns:1fr}
+  .stats>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px}
+  .stats strong{font-size:25px;grid-area:1/2/3/3}
+  .stats p{margin-top:1px}
+  section,.stats{padding:14px}
+  td,th{padding:7px 6px;font-size:12px}
+  .eyebrow{font-size:11px;gap:4px}
+}
+
+
+#slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:15px;margin-top:16px}
+article{padding:14px;background:#f4f7f6;border-radius:10px}
+.bar{display:grid;grid-template-columns:85px 1fr 64px;gap:8px;align-items:center;margin-top:8px;font-size:13px}
+.track{background:#dfe8e6;border-radius:4px;height:12px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--ink)}
+.selected i{background:var(--teal)}
+.no_binding i{background:var(--orange)}
+.zero i{background:#708696}
+.bar b{text-align:right}
+summary{cursor:pointer;font-weight:600}
+details{margin-top:16px}
+td small{display:block;text-transform:none;font-weight:500;letter-spacing:0}
+select{max-width:100%}
+</style>
+<main>
+<header>
+  <div class="row eyebrow"><span>Lattice Brain / Experiment 06</span><span>Qwen3-0.6B · Synthetic copy task</span></div>
+  <h1>Replacing attention in layer 16</h1>
+  <p>A ring of coupled oscillators reads token IDs and replaces all 16 attention heads and their output projection at every token position. The rest of Qwen stays fixed. These tests cover copying within a 192-word alphabet.</p>
+  <div id="stats" class="stats"></div>
+  <p class="hint"><span id="summary"></span> <a href="#followup">See the follow-up</a>. Sizes exclude the rest of Qwen and runtime memory.</p>
+</header>
+<section>
+  <div class="row">
+    <h2>First comparison · Next-token predictions</h2>
+    <label>Probe set <select id="split">
+      <option value="fresh">Fresh addresses</option>
+      <option value="test">Original test</option>
+      <option value="interior">Interior queries</option>
+    </select></label>
+  </div>
+  <div aria-live="polite">
+    <p class="hint" id="sample"></p>
+    <div class="scroll"><table id="scores"></table></div>
+  </div>
+  <p class="hint">Δ and its paired 95% bootstrap interval show the accuracy difference from intact Qwen in percentage points. Changed counts all top predictions that differ. Gains and losses count switches in correctness. Log p is the mean log probability of the target.</p>
+  <p class="note">Distilled uses the fitted readout without the task gradient. No binding removes the explicit match and successor features. No ring also removes the oscillator features. Zero sets the whole attention output to zero.</p>
+  <details>
+    <summary>Validation and model selection</summary>
+    <p class="hint" id="selection"></p>
+    <div class="scroll"><table id="validation"></table></div>
+  </details>
+</section>
+<section>
+  <h2>Does the replacement work inside a sequence?</h2>
+  <p class="hint" id="queried"></p>
+  <div id="slots"></div>
+  <p class="hint">Each query comes from a different quarter of a 128-token sequence. Predictions use only the prefix through that query. Later queries can see the earlier answers.</p>
+</section>
+<section>
+  <h2>Every known next token</h2>
+  <p class="hint">Scoring all 127 known transitions per sequence includes random distractors. The original rule kept copying after the cue’s answer. Lower negative log probability (NLL) is better.</p>
+  <div class="scroll"><table id="dense"></table></div>
+  <p class="note" id="causal"></p>
+</section>
+<section>
+  <h2 id="followup">Follow-up on a separate set of cues</h2>
+  <p class="hint">The revised rule can predict the second cue word as soon as the first repeats. It suppresses another copy immediately after a two-word match. The compact weights are unchanged.</p>
+  <div class="scroll"><table id="revision"></table></div>
+  <p class="hint">Counts below cover all known next tokens in the new interior sequences. The cue row scores the answer. The next row scores what comes after that answer.</p>
+  <div class="scroll"><table id="positions"></table></div>
+  <p class="note" id="replay"></p>
+</section>
+<footer><a href="../../EXPERIMENT_06.md">Methods and findings</a> · <a href="plan.json">Selection plan</a> · <a href="fresh.json">Fresh data</a> · <a href="test.json">Test data</a> · <a href="interior.json">Interior data</a> · <a href="dense.json">All positions</a> · <a href="onset.json">Follow-up data</a> · <a href="onset.npz">Revised model</a></footer>
+</main>
+<script>
+const data={"plan":{"capture":{"revision":"c1899de289a04d12100db370d81485cdf75e47ca","layer":16,"heads":16,"head_width":128,"train_sequences":1536,"tokens":196608,"projection_parameters":{"q_proj.weight":2097152,"k_proj.weight":1048576,"v_proj.weight":1048576,"o_proj.weight":2097152,"q_norm.weight":128,"k_norm.weight":128},"attention_parameters":6291712,"model_parameters":596049920,"gradient":"labelled training log odds, final token, post o_proj","seconds":7.859000000000378},"fit":{"train":1536,"positions":196608,"regression_features":1165,"match_hits":1528,"other_triggers":0,"symbols_with_label":191,"threshold":0.5,"training_ridge":[0.002,0.75],"layer":16,"revision":"c1899de289a04d12100db370d81485cdf75e47ca"},"validation":{"intact":{"n":384,"hits":224,"logp":-4.336788177490234},"zero":{"n":384,"hits":122,"logp":-5.8358683586120605},"scale0_rank1024":{"n":384,"hits":202,"logp":-4.619197368621826,"scale":0,"rank":1024,"bytes":2389232},"scale2_rank1024":{"n":384,"hits":299,"logp":-2.9038541316986084,"scale":2,"rank":1024,"bytes":2389232},"scale4_rank1024":{"n":384,"hits":353,"logp":-1.6136187314987183,"scale":4,"rank":1024,"bytes":2389232},"scale8_rank1024":{"n":384,"hits":379,"logp":-0.4316011369228363,"scale":8,"rank":1024,"bytes":2389232},"scale12_rank1024":{"n":384,"hits":380,"logp":-0.15075191855430603,"scale":12,"rank":1024,"bytes":2389232},"scale16_rank1024":{"n":384,"hits":382,"logp":-0.08153238892555237,"scale":16,"rank":1024,"bytes":2389232},"scale24_rank1024":{"n":384,"hits":382,"logp":-0.05553204193711281,"scale":24,"rank":1024,"bytes":2389232},"scale32_rank1024":{"n":384,"hits":381,"logp":-0.07985388487577438,"scale":32,"rank":1024,"bytes":2389232},"scale24_rank32":{"n":384,"hits":350,"logp":-0.4404108226299286,"scale":24,"rank":32,"bytes":143408},"scale24_rank64":{"n":384,"hits":371,"logp":-0.2230251282453537,"scale":24,"rank":64,"bytes":283504},"scale24_rank128":{"n":384,"hits":381,"logp":-0.07666800171136856,"scale":24,"rank":128,"bytes":563696},"scale24_rank256":{"n":384,"hits":381,"logp":-0.06690466403961182,"scale":24,"rank":256,"bytes":1124080},"scale24_rank384":{"n":384,"hits":381,"logp":-0.0637202039361,"scale":24,"rank":384,"bytes":1684464}},"chosen":{"selected":"scale24_rank1024","distilled":"scale0_rank1024","compact":"scale24_rank128"},"selection":"Most validation hits, then highest mean log probability, then smaller file.","seed":6119,"groups":1024,"interior_seed":6128,"interior_groups":256,"bootstrap":5000,"bootstrap_seed":6117},"fresh":{"n":4096,"groups":1024,"positions":524288,"rows":{"intact":{"hits":2400,"accuracy":0.5859375,"delta":0.0,"paired_95":[0.0,0.0],"gained":0,"lost":0,"changed":0,"logp":-4.19166921107535,"by_slot":[2400],"shared":1065,"distinct":1335,"edit_pair_hits":457},"zero":{"hits":1162,"accuracy":0.28369140625,"delta":-0.30224609375,"paired_95":[-0.320068359375,-0.285400390625],"gained":18,"lost":1256,"changed":2169,"logp":-5.796766860148637,"by_slot":[1162],"shared":494,"distinct":668,"edit_pair_hits":154},"selected":{"hits":3983,"accuracy":0.972412109375,"delta":0.386474609375,"paired_95":[0.366693115234375,0.4065002441406249],"gained":1615,"lost":32,"changed":1694,"logp":-0.1805804996508975,"by_slot":[3983],"shared":1942,"distinct":2041,"edit_pair_hits":966,"matched":4062,"correct_retrievals":4061,"other_triggers":0},"distilled":{"hits":2118,"accuracy":0.51708984375,"delta":-0.06884765625,"paired_95":[-0.08056640625,-0.05712890625],"gained":85,"lost":367,"changed":791,"logp":-4.56627577355539,"by_slot":[2118],"shared":991,"distinct":1127,"edit_pair_hits":367,"matched":4062,"correct_retrievals":4061,"other_triggers":0},"compact":{"hits":3960,"accuracy":0.966796875,"delta":0.380859375,"paired_95":[0.361083984375,0.4013671875],"gained":1594,"lost":34,"changed":1689,"logp":-0.2260701782295662,"by_slot":[3960],"shared":1920,"distinct":2040,"edit_pair_hits":960,"matched":4062,"correct_retrievals":4061,"other_triggers":0},"no_binding":{"hits":1324,"accuracy":0.3232421875,"delta":-0.2626953125,"paired_95":[-0.279541015625,-0.246337890625],"gained":10,"lost":1086,"changed":1623,"logp":-5.671485737795592,"by_slot":[1324],"shared":596,"distinct":728,"edit_pair_hits":178,"matched":4062,"correct_retrievals":4061,"other_triggers":0},"no_ring":{"hits":1159,"accuracy":0.282958984375,"delta":-0.302978515625,"paired_95":[-0.321044921875,-0.2861328125],"gained":8,"lost":1249,"changed":1846,"logp":-6.01918376005051,"by_slot":[1159],"shared":490,"distinct":669,"edit_pair_hits":147,"matched":4062,"correct_retrievals":4061,"other_triggers":0}}},"test":{"n":768,"groups":192,"positions":98304,"rows":{"intact":{"hits":478,"accuracy":0.6223958333333334,"delta":0.0,"paired_95":[0.0,0.0],"gained":0,"lost":0,"changed":0,"logp":-4.187214584458464,"by_slot":[478],"shared":214,"distinct":264,"edit_pair_hits":88},"zero":{"hits":251,"accuracy":0.3268229166666667,"delta":-0.2955729166666667,"paired_95":[-0.3346354166666667,-0.2552083333333333],"gained":1,"lost":228,"changed":388,"logp":-5.823855518673857,"by_slot":[251],"shared":108,"distinct":143,"edit_pair_hits":38},"selected":{"hits":736,"accuracy":0.9583333333333334,"delta":0.3359375,"paired_95":[0.2916666666666667,0.37890625],"gained":268,"lost":10,"changed":290,"logp":-0.2921154065415408,"by_slot":[736],"shared":356,"distinct":380,"edit_pair_hits":181,"matched":756,"correct_retrievals":756,"other_triggers":0},"distilled":{"hits":412,"accuracy":0.5364583333333334,"delta":-0.0859375,"paired_95":[-0.11588541666666667,-0.057291666666666664],"gained":12,"lost":78,"changed":162,"logp":-4.577249001866828,"by_slot":[412],"shared":191,"distinct":221,"edit_pair_hits":66,"matched":756,"correct_retrievals":756,"other_triggers":0},"compact":{"hits":736,"accuracy":0.9583333333333334,"delta":0.3359375,"paired_95":[0.29296875,0.37890625],"gained":268,"lost":10,"changed":290,"logp":-0.33622810955732046,"by_slot":[736],"shared":356,"distinct":380,"edit_pair_hits":183,"matched":756,"correct_retrievals":756,"other_triggers":0},"no_binding":{"hits":254,"accuracy":0.3307291666666667,"delta":-0.2916666666666667,"paired_95":[-0.3307291666666667,-0.2526041666666667],"gained":0,"lost":224,"changed":324,"logp":-5.704787030505638,"by_slot":[254],"shared":116,"distinct":138,"edit_pair_hits":38,"matched":756,"correct_retrievals":756,"other_triggers":0},"no_ring":{"hits":217,"accuracy":0.2825520833333333,"delta":-0.33984375,"paired_95":[-0.37890625,-0.2994791666666667],"gained":0,"lost":261,"changed":373,"logp":-6.032842558498184,"by_slot":[217],"shared":94,"distinct":123,"edit_pair_hits":29,"matched":756,"correct_retrievals":756,"other_triggers":0}}},"interior":{"n":2048,"groups":256,"positions":65536,"rows":{"intact":{"hits":1783,"accuracy":0.87060546875,"delta":0.0,"paired_95":[0.0,0.0],"gained":0,"lost":0,"changed":0,"logp":-1.899636888407258,"by_slot":[397,456,475,455],"edit_pair_hits":165},"zero":{"hits":1317,"accuracy":0.64306640625,"delta":-0.2275390625,"paired_95":[-0.251953125,-0.20408935546875018],"gained":9,"lost":475,"changed":588,"logp":-3.283722361764376,"by_slot":[299,356,344,318],"edit_pair_hits":107},"selected":{"hits":2044,"accuracy":0.998046875,"delta":0.12744140625,"paired_95":[0.10986328125,0.14599609375],"gained":261,"lost":0,"changed":261,"logp":-0.046096570371013,"by_slot":[510,512,510,512],"edit_pair_hits":254,"matched":2048,"correct_retrievals":2048,"other_triggers":2048},"distilled":{"hits":1682,"accuracy":0.8212890625,"delta":-0.04931640625,"paired_95":[-0.06348876953124999,-0.03515625],"gained":22,"lost":123,"changed":188,"logp":-2.4375465642515337,"by_slot":[374,435,458,415],"edit_pair_hits":151,"matched":2048,"correct_retrievals":2048,"other_triggers":2048},"compact":{"hits":2045,"accuracy":0.99853515625,"delta":0.1279296875,"paired_95":[0.1103515625,0.146484375],"gained":262,"lost":0,"changed":262,"logp":-0.06458954158341612,"by_slot":[511,512,510,512],"edit_pair_hits":255,"matched":2048,"correct_retrievals":2048,"other_triggers":2048},"no_binding":{"hits":1415,"accuracy":0.69091796875,"delta":-0.1796875,"paired_95":[-0.2021484375,-0.158203125],"gained":5,"lost":373,"changed":428,"logp":-3.1748360099518322,"by_slot":[313,370,380,352],"edit_pair_hits":116,"matched":2048,"correct_retrievals":2048,"other_triggers":2048},"no_ring":{"hits":1411,"accuracy":0.68896484375,"delta":-0.181640625,"paired_95":[-0.2041015625,-0.16015625],"gained":6,"lost":378,"changed":442,"logp":-3.202285065104661,"by_slot":[322,379,373,337],"edit_pair_hits":120,"matched":2048,"correct_retrievals":2048,"other_triggers":2048}}},"dense":{"intact":{"all":{"n":65024,"hits":2309,"accuracy":0.035509965551181105,"nll":9.903708808473196,"agreement":1.0,"kl":0.0},"query":{"n":2048,"hits":1783,"accuracy":0.87060546875,"nll":1.899636888407258,"agreement":1.0,"kl":0.0},"nonquery":{"n":62976,"hits":526,"accuracy":0.008352388211382114,"nll":10.164003830263958,"agreement":1.0,"kl":0.0},"following_answer":{"n":2040,"hits":0,"accuracy":0.0,"nll":11.619716497496063,"agreement":1.0,"kl":0.0},"other":{"n":60936,"hits":526,"accuracy":0.008632007351975843,"nll":10.11526984967525,"agreement":1.0,"kl":0.0}},"selected":{"all":{"n":65024,"hits":2276,"accuracy":0.03500246062992126,"nll":10.120589345251403,"agreement":0.8179133858267716,"kl":0.22538918755127738,"relative_branch_l2":0.4128769043719752},"query":{"n":2048,"hits":2044,"accuracy":0.998046875,"nll":0.046096570371013,"agreement":0.87255859375,"kl":3.541678692433379,"relative_branch_l2":0.9685934928790985},"nonquery":{"n":62976,"hits":232,"accuracy":0.0036839430894308944,"nll":10.448215126548327,"agreement":0.816136305894309,"kl":0.11754237438437977,"relative_branch_l2":0.36085262685984637},"following_answer":{"n":2040,"hits":0,"accuracy":0.0,"nll":19.65684878101536,"agreement":0.9740196078431372,"kl":2.3239902905243284,"relative_branch_l2":0.9517014888285972},"other":{"n":60936,"hits":232,"accuracy":0.003807273204673756,"nll":10.13993081751733,"agreement":0.8108507286333202,"kl":0.04367546896023813,"relative_branch_l2":0.2915861919126487}},"compact":{"all":{"n":65024,"hits":2276,"accuracy":0.03500246062992126,"nll":10.10510609848032,"agreement":0.818851500984252,"kl":0.20886536063865177,"relative_branch_l2":0.4057933320791289},"query":{"n":2048,"hits":2045,"accuracy":0.99853515625,"nll":0.06458954158341612,"agreement":0.8720703125,"kl":3.208661766768273,"relative_branch_l2":0.9329391663819988},"nonquery":{"n":62976,"hits":231,"accuracy":0.0036680640243902437,"nll":10.431626962119244,"agreement":0.8171208079268293,"kl":0.11131100596776979,"relative_branch_l2":0.3573041508564504},"following_answer":{"n":2040,"hits":0,"accuracy":0.0,"nll":19.166065690797918,"agreement":0.9730392156862745,"kl":2.1313508505636243,"relative_branch_l2":0.9185607858064768},"other":{"n":60936,"hits":231,"accuracy":0.003790862544308783,"nll":10.139217630911018,"agreement":0.8119010108966784,"kl":0.0436846228284836,"relative_branch_l2":0.29315102478631944}}},"causality":{"trimmed_queries":2048,"trimmed_hits":2044,"full_hits":2044,"trimmed_top_changed":0,"max_suffix_effect":0.0,"cache_sequences":8,"cache_steps":128,"cache_queries":32,"cache_hits":31,"cache_top_changed":0,"cache_relative_branch_l2":0.0009597837924957275,"cache_state_bytes":98304},"onset":{"excluded_addresses":12608,"final_seed":6233,"interior_seed":6234,"source":"compact","bytes":563696,"description":"New addresses. Reuse rank-128 weights with a causal change to matching.","interior":{"intact":{"hits":1764,"accuracy":0.861328125,"delta":0.0,"paired_95":[0.0,0.0],"gained":0,"lost":0,"changed":0,"logp":-1.9521841235709871,"by_slot":[385,443,467,469],"edit_pair_hits":162},"compact":{"hits":2040,"accuracy":0.99609375,"delta":0.134765625,"paired_95":[0.11571044921875001,0.1552734375],"gained":278,"lost":2,"changed":280,"logp":-0.07218735473188076,"by_slot":[508,510,512,510],"edit_pair_hits":252,"matched":2048,"correct_retrievals":2048,"other_triggers":2048},"onset":{"hits":2042,"accuracy":0.9970703125,"delta":0.1357421875,"paired_95":[0.11669921875,0.15576171875],"gained":279,"lost":1,"changed":281,"logp":-0.030305410040544434,"by_slot":[508,512,512,510],"edit_pair_hits":252,"matched":2048,"correct_retrievals":2048,"other_triggers":2008}},"fresh":{"intact":{"hits":601,"accuracy":0.5869140625,"delta":0.0,"paired_95":[0.0,0.0],"gained":0,"lost":0,"changed":0,"logp":-4.228555979425437,"by_slot":[601],"shared":253,"distinct":348,"edit_pair_hits":127},"compact":{"hits":997,"accuracy":0.9736328125,"delta":0.38671875,"paired_95":[0.34765625,0.42578125],"gained":402,"lost":6,"changed":420,"logp":-0.19057683111027757,"by_slot":[997],"shared":487,"distinct":510,"edit_pair_hits":247,"matched":1016,"correct_retrievals":1016,"other_triggers":0},"onset":{"hits":964,"accuracy":0.94140625,"delta":0.3544921875,"paired_95":[0.3154296875,0.39453125],"gained":375,"lost":12,"changed":418,"logp":-0.3404522473976215,"by_slot":[964],"shared":457,"distinct":507,"edit_pair_hits":239,"matched":1024,"correct_retrievals":1016,"other_triggers":1536}},"dense":{"intact":{"all":{"n":65024,"hits":2195,"accuracy":0.033756766732283464,"nll":9.924387480509543,"agreement":1.0,"kl":0.0},"query":{"n":2048,"hits":1764,"accuracy":0.861328125,"nll":1.9521841235709871,"agreement":1.0,"kl":0.0},"nonquery":{"n":62976,"hits":431,"accuracy":0.006843877032520325,"nll":10.183646126263643,"agreement":1.0,"kl":0.0},"following_answer":{"n":2028,"hits":0,"accuracy":0.0,"nll":11.754222509423657,"agreement":1.0,"kl":0.0},"other":{"n":60948,"hits":431,"accuracy":0.007071602021395288,"nll":10.131386348993699,"agreement":1.0,"kl":0.0}},"onset":{"all":{"n":65024,"hits":4004,"accuracy":0.06157726377952756,"nll":9.815577350503098,"agreement":0.8212813730314961,"kl":0.38659001220133726,"relative_branch_l2":0.41371005685031687},"query":{"n":2048,"hits":2042,"accuracy":0.9970703125,"nll":0.030305410040544434,"agreement":0.86279296875,"kl":5.236791877927317,"relative_branch_l2":0.9319899899872194},"nonquery":{"n":62976,"hits":1962,"accuracy":0.031154725609756097,"nll":10.133797576209195,"agreement":0.8199314024390244,"kl":0.22885987022650864,"relative_branch_l2":0.36747045353439606},"following_answer":{"n":2028,"hits":0,"accuracy":0.0,"nll":16.729747793613335,"agreement":0.9684418145956607,"kl":1.2042422455997726,"relative_branch_l2":0.6032071595391963},"other":{"n":60948,"hits":1962,"accuracy":0.03219137625516834,"nll":9.914322170274701,"agreement":0.814989827393844,"kl":0.19640473704318878,"relative_branch_l2":0.3487675247336638}}},"detail":{"all":{"n":65024,"native":2195,"ring":4004,"paired_95":[0.02672859251968504,0.02886626476377953],"gained":1821,"lost":12,"native_nll":9.924387480509543,"ring_nll":9.815577350503098},"cue_first":{"n":2048,"native":425,"ring":1957,"paired_95":[0.72021484375,0.7744140625],"gained":1542,"lost":10,"native_nll":5.950076784691191,"ring_nll":0.3146765480409215},"query":{"n":2048,"native":1764,"ring":2042,"paired_95":[0.11669921875,0.15576171875],"gained":279,"lost":1,"native_nll":1.9521841235709871,"ring_nll":0.030305410040544434},"after_answer":{"n":2028,"native":0,"ring":0,"paired_95":[0.0,0.0],"gained":0,"lost":0,"native_nll":11.754222509423657,"ring_nll":16.729747793613335},"elsewhere":{"n":58900,"native":6,"ring":5,"paired_95":[-5.0940705019357466e-05,0.0],"gained":0,"lost":1,"native_nll":10.276773819073352,"ring_nll":10.248109508718416}},"causality":{"trimmed_queries":2048,"trimmed_hits":2042,"full_hits":2042,"trimmed_top_changed":0,"max_suffix_effect":0.0,"cache_sequences":8,"cache_steps":128,"cache_queries":32,"cache_hits":32,"cache_top_changed":0,"cache_relative_branch_l2":0.0008428643923252821,"cache_state_bytes":98304}},"files":["selected","distilled","compact"]}, {capture,validation,chosen}=data.plan;
+const el=id=>document.getElementById(id);
+const count=x=>x.toLocaleString('en-US');
+const pct=x=>(100*x).toFixed(2)+'%';
+const pp=x=>(x>0?'+':'')+(100*x).toFixed(2);
+const text=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const labels={intact:'Intact',selected:'Selected',distilled:'Distilled',compact:'Compact',no_binding:'No binding',no_ring:'No ring',zero:'Zero',onset:'Revised compact'};
+const heading=cols=>'<thead><tr>'+cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead>';
+const row=(cols,focus)=>'<tr'+(focus?' class="focus"':'')+'>'+cols.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+function name(key){
+  const label=text(labels[key]||key);
+  const title=data.files.includes(key)?'<a href="'+encodeURIComponent(key)+'.npz">'+label+'</a>':label;
+  const c=validation[chosen[key]];
+  return title+(c?'<small>'+count(c.bytes)+' B</small>':'');
+}
+const original=2*capture.attention_parameters, saved=data.onset.bytes;
+const stat=(label,value,note)=>'<div><small>'+label+'</small><strong>'+value+'</strong><p>'+note+'</p></div>';
+el('stats').innerHTML=stat('Intact attention',count(original)+' B',count(capture.attention_parameters)+' parameters')+
+  stat('Revised compact ring',count(saved)+' B','Rank 128 · follow-up')+
+  stat('Size ratio',(original/saved).toFixed(2)+'×','Attention bytes / ring bytes');
+function compare(){
+  const split=data[el('split').value];
+  el('sample').textContent=count(split.n)+' queries · '+count(split.groups)+' groups · '+count(split.positions)+' token positions';
+  el('scores').innerHTML=heading(['Condition','Hits','Accuracy','Δ (pp)','95% interval','Changed','Gains','Losses','Log p'])+
+    '<tbody>'+Object.entries(split.rows).map(([key,r])=>row([name(key),count(r.hits),pct(r.accuracy),
+      pp(r.delta),r.paired_95.map(pp).join(' to '),count(r.changed),count(r.gained),count(r.lost),
+      r.logp.toFixed(3)],key==='selected')).join('')+'</tbody>';
+}
+el('split').onchange=compare;
+compare();
+el('selection').textContent=data.plan.selection;
+el('validation').innerHTML=heading(['Candidate','Hits','Queries','Accuracy','Log p','File bytes'])+
+  '<tbody>'+Object.entries(validation).map(([key,r])=>row([text(key),count(r.hits),count(r.n),
+    pct(r.hits/r.n),r.logp.toFixed(3),r.bytes?count(r.bytes):'—'],key===chosen.selected)).join('')+'</tbody>';
+const {rows,n}=data.interior;
+const perSlot=n/rows.intact.by_slot.length;
+el('queried').textContent='Correct next-token predictions out of '+count(perSlot)+' queries per slot. This chart always uses the interior probes.';
+el('slots').innerHTML=rows.intact.by_slot.map((_,i)=>{
+  const bars=['intact','selected','no_binding','zero'].map(key=>{
+    const hits=rows[key].by_slot[i];
+    return '<div class="bar '+key+'"><span>'+labels[key]+'</span><div class="track" aria-hidden="true">'+
+      '<i style="width:'+pct(hits/perSlot)+'"></i></div><b>'+count(hits)+'</b></div>';
+  });
+  return '<article><small>Query '+(i+1)+'</small>'+bars.join('')+'</article>';
+}).join('');
+const dense=data.dense, next=data.onset;
+el('summary').textContent='Across all known next tokens in follow-up sequences, intact Qwen scored '+
+  pct(next.dense.intact.all.accuracy)+' and the revised compact ring scored '+pct(next.dense.onset.all.accuracy)+'.';
+el('dense').innerHTML=heading(['Condition','Hits','Total','Accuracy','NLL','Agreement with Qwen'])+
+  '<tbody>'+Object.entries(dense).map(([k,v])=>row([labels[k],count(v.all.hits),count(v.all.n),
+  pct(v.all.accuracy),v.all.nll.toFixed(3),pct(v.all.agreement)],k==='selected')).join('')+'</tbody>';
+function audit(c){
+  return 'Truncating each sequence immediately before the answer changed '+count(c.trimmed_top_changed)+' of '+
+    count(c.trimmed_queries)+' query predictions. One-token cached decoding changed '+count(c.cache_top_changed)+' of '+
+    count(c.cache_queries)+' checked predictions.';
+}
+el('causal').textContent=audit(data.causality);
+el('revision').innerHTML=heading(['Condition','Final hits','Final accuracy','Interior hits','Interior accuracy'])+
+  '<tbody>'+Object.entries(next.fresh).map(([k,v])=>row([labels[k],count(v.hits),pct(v.accuracy),
+    count(next.interior[k].hits),pct(next.interior[k].accuracy)],k==='onset')).join('')+'</tbody>';
+const groups={all:'All positions',cue_first:'First cue word',query:'Full cue',after_answer:'After answer',elsewhere:'Other positions'};
+el('positions').innerHTML=heading(['Position','Total','Intact hits','Revised hits','Intact NLL','Revised NLL'])+
+  '<tbody>'+Object.entries(next.detail).map(([k,v])=>row([groups[k],count(v.n),count(v.native),
+    count(v.ring),v.native_nll.toFixed(3),v.ring_nll.toFixed(3)],k==='all')).join('')+'</tbody>';
+el('replay').textContent=audit(next.causality);
+</script>
+</html>

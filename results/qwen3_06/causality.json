@@ -1,0 +1,14 @@
+{
+  "trimmed_queries": 2048,
+  "trimmed_hits": 2044,
+  "full_hits": 2044,
+  "trimmed_top_changed": 0,
+  "max_suffix_effect": 0.0,
+  "cache_sequences": 8,
+  "cache_steps": 128,
+  "cache_queries": 32,
+  "cache_hits": 31,
+  "cache_top_changed": 0,
+  "cache_relative_branch_l2": 0.0009597837924957275,
+  "cache_state_bytes": 98304
+}

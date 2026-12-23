@@ -1,0 +1,155 @@
+{
+  "n": 4096,
+  "groups": 1024,
+  "positions": 524288,
+  "rows": {
+    "intact": {
+      "hits": 2400,
+      "accuracy": 0.5859375,
+      "delta": 0.0,
+      "paired_95": [
+        0.0,
+        0.0
+      ],
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "logp": -4.19166921107535,
+      "by_slot": [
+        2400
+      ],
+      "shared": 1065,
+      "distinct": 1335,
+      "edit_pair_hits": 457
+    },
+    "zero": {
+      "hits": 1162,
+      "accuracy": 0.28369140625,
+      "delta": -0.30224609375,
+      "paired_95": [
+        -0.320068359375,
+        -0.285400390625
+      ],
+      "gained": 18,
+      "lost": 1256,
+      "changed": 2169,
+      "logp": -5.796766860148637,
+      "by_slot": [
+        1162
+      ],
+      "shared": 494,
+      "distinct": 668,
+      "edit_pair_hits": 154
+    },
+    "selected": {
+      "hits": 3983,
+      "accuracy": 0.972412109375,
+      "delta": 0.386474609375,
+      "paired_95": [
+        0.366693115234375,
+        0.4065002441406249
+      ],
+      "gained": 1615,
+      "lost": 32,
+      "changed": 1694,
+      "logp": -0.1805804996508975,
+      "by_slot": [
+        3983
+      ],
+      "shared": 1942,
+      "distinct": 2041,
+      "edit_pair_hits": 966,
+      "matched": 4062,
+      "correct_retrievals": 4061,
+      "other_triggers": 0
+    },
+    "distilled": {
+      "hits": 2118,
+      "accuracy": 0.51708984375,
+      "delta": -0.06884765625,
+      "paired_95": [
+        -0.08056640625,
+        -0.05712890625
+      ],
+      "gained": 85,
+      "lost": 367,
+      "changed": 791,
+      "logp": -4.56627577355539,
+      "by_slot": [
+        2118
+      ],
+      "shared": 991,
+      "distinct": 1127,
+      "edit_pair_hits": 367,
+      "matched": 4062,
+      "correct_retrievals": 4061,
+      "other_triggers": 0
+    },
+    "compact": {
+      "hits": 3960,
+      "accuracy": 0.966796875,
+      "delta": 0.380859375,
+      "paired_95": [
+        0.361083984375,
+        0.4013671875
+      ],
+      "gained": 1594,
+      "lost": 34,
+      "changed": 1689,
+      "logp": -0.2260701782295662,
+      "by_slot": [
+        3960
+      ],
+      "shared": 1920,
+      "distinct": 2040,
+      "edit_pair_hits": 960,
+      "matched": 4062,
+      "correct_retrievals": 4061,
+      "other_triggers": 0
+    },
+    "no_binding": {
+      "hits": 1324,
+      "accuracy": 0.3232421875,
+      "delta": -0.2626953125,
+      "paired_95": [
+        -0.279541015625,
+        -0.246337890625
+      ],
+      "gained": 10,
+      "lost": 1086,
+      "changed": 1623,
+      "logp": -5.671485737795592,
+      "by_slot": [
+        1324
+      ],
+      "shared": 596,
+      "distinct": 728,
+      "edit_pair_hits": 178,
+      "matched": 4062,
+      "correct_retrievals": 4061,
+      "other_triggers": 0
+    },
+    "no_ring": {
+      "hits": 1159,
+      "accuracy": 0.282958984375,
+      "delta": -0.302978515625,
+      "paired_95": [
+        -0.321044921875,
+        -0.2861328125
+      ],
+      "gained": 8,
+      "lost": 1249,
+      "changed": 1846,
+      "logp": -6.01918376005051,
+      "by_slot": [
+        1159
+      ],
+      "shared": 490,
+      "distinct": 669,
+      "edit_pair_hits": 147,
+      "matched": 4062,
+      "correct_retrievals": 4061,
+      "other_triggers": 0
+    }
+  }
+}

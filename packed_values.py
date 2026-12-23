@@ -242,6 +242,12 @@ def save_packed(memory, table, filename):
 
 
 def unpack_table(payload):
+    if payload[:4].tobytes()==b"LBX1":
+        from exact_values import ExactSpectrum
+        return ExactSpectrum(payload)
+    if payload[:4].tobytes()==b"LBH1":
+        from value_laws import ValueLaw
+        return ValueLaw(payload)
     return (ExactTable if payload[:4].tobytes()==LOSSLESS else PackedTable)(payload)
 
 

@@ -1,0 +1,11 @@
+{
+  "selected": [
+    "grad92_q4",
+    "grad64_q4"
+  ],
+  "train_rows": 1536,
+  "ridge": 0.04,
+  "seed": 5110,
+  "groups": 1024,
+  "fitting": "training retrieved-word log-odds gradients"
+}

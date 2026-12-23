@@ -4,9 +4,9 @@
 
 We want to learn the interaction laws of the lattice from a trained model. The intended result is a system that reads tokens, updates its own state and generates a continuation after the teacher is disconnected. To call this *circuit transfer*, we would also need evidence that the two systems use corresponding internal mechanisms.
 
-**The latest result is a [73.6 KiB memory](EXPERIMENT_04.md) that predicts four attention head outputs from token IDs.** We tested it on synthetic sequences where a model must recall the word that followed a repeated two-word cue. Across 4,096 new queries, the memory retrieved 4,094 successors from a 192-word alphabet. With those four outputs replaced, Qwen3-0.6B made 2,455 correct next-token predictions over its full vocabulary.
+**[A single 550.5 KiB ring replaced all 16 attention heads and the output projection in layer 16 of Qwen3-0.6B](EXPERIMENT_06.md)** at every token. On 2,048 new interior copying queries Qwen improved from 86.13% to 99.71%. Across all known transitions in the same sequences, including random distractors, accuracy rose from 3.38% to 6.16%.
 
-Those scores answer different questions. The first measures recall in isolation. The second measures whether the memory can supply useful signals inside Qwen. Qwen still processes the prefix and all other heads. Static associative memory performed comparably on the original test, and we have yet to establish whether trained transformers use oscillator dynamics internally.
+The revised ring uses 22.32 times less storage than that layer’s attention weights and takes longer to run. The rest of Qwen still processes the sequence. These tests cover 128-token inputs drawn from 192 single-token words. The copy gains depend on a task-specific correction learned from labeled examples. General language performance and the existence of oscillator dynamics inside Qwen remain open questions.
 
 ## Experiment reports
 
@@ -16,10 +16,12 @@ Those scores answer different questions. The first measures recall in isolation.
 | [02 · Four heads, one ring](EXPERIMENT_02.md) | Replacing the four outputs restored most of the lost accuracy. Editing one stored value weakened the original answer but failed to make the alternate win inside Qwen. | [Storage and retrieval](results/qwen3_02/index.html) |
 | [03 · Compress the value table](EXPERIMENT_03.md) | Five-bit values reduced the table from 384 to 61.8 KiB. Qwen lost one correct answer on 4,096 additional queries. | [Precision sweep](results/qwen3_03/index.html) |
 | [04 · Generate phases on demand](EXPERIMENT_04.md) | A polynomial rule replaced 96 KiB of phases. On a new set of 4,096 queries, Qwen got 2,455 correct versus 2,450 with stored phases. | [Phase diagrams](results/qwen3_04/index.html) |
+| [05 · Generate head values](EXPERIMENT_05.md) | A learned Fourier law reduced the value payload from 63,244 to 32,100 bytes and improved copy accuracy from 58.2% to 72.7%. Exact Fourier reconstruction cost 12.4 times the stored values. | [Value generators](results/qwen3_05/index.html) |
+| [06 · One ring for a full attention layer](EXPERIMENT_06.md) | Replacing layer 16 attention improved final copy accuracy from 58.69% to 94.14% on 1,024 new queries. The first design lost accuracy across all positions, prompting a revised match rule. | [Layer comparison](results/qwen3_06/index.html) |
 
 Read the linked reports on GitHub. To use the dashboards, [download the repository ZIP](https://github.com/andthattoo/lattice-brain/archive/refs/heads/main.zip) or clone the repository. Open the corresponding `index.html` under `results/` in a browser. Each dashboard embeds its data and runs offline.
 
-### Comparing the same 768 queries
+### Four-head results on the same 768 queries
 
 Each row uses the original held-out cases from Experiment 02. File sizes include the alphabet, phases or formula descriptor, value table, readout parameters and ring update settings. The running ring state occupies a separate 96 KiB per sequence.
 
@@ -30,15 +32,19 @@ Each row uses the original held-out cases from Experiment 02. File sizes include
 | [FP32 values, stored phases](results/qwen3_02/memory.npz) | 491.8 KiB | 767 | 457 |
 | [Five-bit values, stored phases](results/qwen3_03/q5.npz) | 169.6 KiB | 767 | 457 |
 | [Five-bit values, generated phases](results/qwen3_04/poly31.npz) | 73.6 KiB | 768 | 459 |
+| [Generated phases and values, 48 pairs](results/qwen3_05/controls/lift2_48.npz) | 24.7 KiB | 768 | 472 |
+| [Generated phases and values, 80 pairs](results/qwen3_05/task/lift_80.npz) | 43.2 KiB | 768 | 565 |
 
-### Try the memory locally
+The [whole-layer comparison](EXPERIMENT_06.md#first-comparison) also tests these 768 queries. The selected and compact models each got 736 right. See [how to install the revised layer](EXPERIMENT_06.md#use-the-saved-replacement) in Qwen.
+
+### Try the four-head memory locally
 
 From the repository root, run this example with Python and NumPy. It stores a successor at position 42, repeats its two-word cue at the end and checks that the retrieved word follows a change to the stored token.
 
 ```python
 from phase_memory import Memory
 
-memory = Memory.load("results/qwen3_04/poly31.npz")
+memory = Memory.load("results/qwen3_05/task/lift_80.npz")
 tokens = memory.alphabet[:128].copy()
 tokens[-2:] = tokens[40:42]
 for successor in (memory.alphabet[42], memory.alphabet[128]):
