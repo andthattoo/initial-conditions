@@ -4,6 +4,54 @@
 
 We want to learn the interaction laws of the lattice from a trained model. The intended result is a system that reads tokens, updates its own state and generates a continuation after the teacher is disconnected. To call this *circuit transfer*, we would also need evidence that the two systems use corresponding internal mechanisms.
 
+**The latest result is a [73.6 KiB memory](EXPERIMENT_04.md) that predicts four attention head outputs from token IDs.** We tested it on synthetic sequences where a model must recall the word that followed a repeated two-word cue. Across 4,096 new queries, the memory retrieved 4,094 successors from a 192-word alphabet. With those four outputs replaced, Qwen3-0.6B made 2,455 correct next-token predictions over its full vocabulary.
+
+Those scores answer different questions. The first measures recall in isolation. The second measures whether the memory can supply useful signals inside Qwen. Qwen still processes the prefix and all other heads. Static associative memory performed comparably on the original test, and we have yet to establish whether trained transformers use oscillator dynamics internally.
+
+## Experiment reports
+
+| Report | Main finding | Offline dashboard |
+|---|---|---|
+| [01 · Search for oscillator sites](EXPERIMENT_01.md) | None of 1,008 candidates passed validation. A separate intervention isolated four heads that contribute to copying. | [Layers](results/qwen3_01/index.html) · [Heads](results/qwen3_01/heads/index.html) |
+| [02 · Four heads, one ring](EXPERIMENT_02.md) | Replacing the four outputs restored most of the lost accuracy. Editing one stored value weakened the original answer but failed to make the alternate win inside Qwen. | [Storage and retrieval](results/qwen3_02/index.html) |
+| [03 · Compress the value table](EXPERIMENT_03.md) | Five-bit values reduced the table from 384 to 61.8 KiB. Qwen lost one correct answer on 4,096 additional queries. | [Precision sweep](results/qwen3_03/index.html) |
+| [04 · Generate phases on demand](EXPERIMENT_04.md) | A polynomial rule replaced 96 KiB of phases. On a new set of 4,096 queries, Qwen got 2,455 correct versus 2,450 with stored phases. | [Phase diagrams](results/qwen3_04/index.html) |
+
+Read the linked reports on GitHub. To use the dashboards, [download the repository ZIP](https://github.com/andthattoo/lattice-brain/archive/refs/heads/main.zip) or clone the repository. Open the corresponding `index.html` under `results/` in a browser. Each dashboard embeds its data and runs offline.
+
+### Comparing the same 768 queries
+
+Each row uses the original held-out cases from Experiment 02. File sizes include the alphabet, phases or formula descriptor, value table, readout parameters and ring update settings. The running ring state occupies a separate 96 KiB per sequence.
+
+| Configuration | Lattice file | Standalone recall | Qwen correct |
+|---|---:|---:|---:|
+| Intact Qwen | — | — | 478 |
+| Four final-position outputs zeroed | — | — | 103 |
+| [FP32 values, stored phases](results/qwen3_02/memory.npz) | 491.8 KiB | 767 | 457 |
+| [Five-bit values, stored phases](results/qwen3_03/q5.npz) | 169.6 KiB | 767 | 457 |
+| [Five-bit values, generated phases](results/qwen3_04/poly31.npz) | 73.6 KiB | 768 | 459 |
+
+### Try the memory locally
+
+From the repository root, run this example with Python and NumPy. It stores a successor at position 42, repeats its two-word cue at the end and checks that the retrieved word follows a change to the stored token.
+
+```python
+from phase_memory import Memory
+
+memory = Memory.load("results/qwen3_04/poly31.npz")
+tokens = memory.alphabet[:128].copy()
+tokens[-2:] = tokens[40:42]
+for successor in (memory.alphabet[42], memory.alphabet[128]):
+    tokens[42] = successor
+    word, writes, _ = memory.predict(tokens[None, :])
+    assert word[0] == successor
+    print(int(word[0]), writes.shape)
+```
+
+The example runs on CPU without Qwen. The [GPU setup](EXPERIMENT_01.md#reproduce-locally) and the reproduction sections in each report cover the teacher experiments. We used [Qwen/Qwen3-0.6B at the tested revision](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca). The repository includes the trained lattice files, aggregate scores and tests. The original Qwen checkpoint and local per-token traces stay outside Git. Run `python -m unittest -v` after installing the experiment dependencies.
+
+## Research notes
+
 **Synthetic result.** We recovered three hidden spins, their connections and a one-step memory law from a synthetic autoregressive teacher. The clean experiment checks the inverse equations under favorable assumptions. With 1% measurement noise, the median relative error in the memory coefficients rose to 43%. Whether a pretrained transformer admits this representation remains open.
 
 [Motivation](#from-geometry-to-computation) · [Fourier analogy](#what-would-a-fourier-transform-of-computation-do) · [Spin dynamics](#why-use-spins) · [Extraction](#extracting-the-lattice) · [Results](#synthetic-recovery) · [LLM experiment](#a-first-test-on-a-transformer) · [Reproduction](#reproduction)
@@ -323,7 +371,7 @@ Parameter errors use truth solely for orthogonal frame alignment and scoring. Th
 
 ## A first test on a transformer
 
-The next experiment asks whether a trained model exhibits the predicted structure on a small, measurable circuit. The answer could be negative even if a generic recurrent approximation works well.
+The protocol below describes the full research plan. [Experiment 01](EXPERIMENT_01.md) tested copying, recorded traces and screened the geometry of predictive coordinates. No candidate qualified for a spin dynamics fit. [Experiment 02](EXPERIMENT_02.md) tested a designed lattice on the four copying heads and compared paired storage edits. Autonomous generation and complete mechanism transfer remain open.
 
 1. **Establish the teacher behavior.** Generate fresh symbol sequences with a repeated cue, intervening distractors and a known successor. Vary gap length, number of bindings and conflicting cues. Verify that the teacher reliably copies the successor before attributing the operation to a head or group of heads.
 2. **Collect the trace.** Record sampled tokens, token probabilities and selected causal activations under a fixed decoding policy. Separate discovery, validation and test sequences by prefix and pairing. Reserve entire gap lengths and symbol combinations for the final test. Begin with ordinary generation. If coverage is poor, replay prefixes with alternate continuations and report those measurements separately.

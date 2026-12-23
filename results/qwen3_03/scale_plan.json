@@ -1,0 +1,13 @@
+{
+  "selected": [
+    "norm_mix_4_5_3_2",
+    "projection_mix_4_5_3_2"
+  ],
+  "formats": [
+    "fp32",
+    "lossless",
+    "q5",
+    "norm_mix_4_5_3_2",
+    "projection_mix_4_5_3_2"
+  ]
+}

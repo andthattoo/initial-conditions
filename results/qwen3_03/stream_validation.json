@@ -1,0 +1,423 @@
+{
+  "n": 384,
+  "groups": 96,
+  "standalone": 383,
+  "rows": {
+    "fp32": {
+      "n": 384,
+      "hits": 212,
+      "hard_hits": 82,
+      "distinct_hits": 130,
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "accuracy": 0.5520833333333334,
+      "delta": 0.0,
+      "paired_95": [
+        0.0,
+        0.0
+      ],
+      "mean_logp": -4.366965049295686,
+      "delta_logp": 0.0,
+      "mean_abs_logp_diff": 0.0,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 212
+        }
+      ],
+      "artifact_bytes": 503632,
+      "table_bytes": 393216,
+      "relative_write_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "lossless": {
+      "n": 384,
+      "hits": 212,
+      "hard_hits": 82,
+      "distinct_hits": 130,
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "accuracy": 0.5520833333333334,
+      "delta": 0.0,
+      "paired_95": [
+        0.0,
+        0.0
+      ],
+      "mean_logp": -4.366965049295686,
+      "delta_logp": 0.0,
+      "mean_abs_logp_diff": 0.0,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 212
+        }
+      ],
+      "artifact_bytes": 449106,
+      "table_bytes": 338690,
+      "relative_write_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "q5": {
+      "n": 384,
+      "hits": 213,
+      "hard_hits": 82,
+      "distinct_hits": 131,
+      "gained": 2,
+      "lost": 1,
+      "changed": 7,
+      "accuracy": 0.5546875,
+      "delta": 0.0026041666666666665,
+      "paired_95": [
+        -0.005208333333333333,
+        0.013020833333333334
+      ],
+      "mean_logp": -4.3686648367438465,
+      "delta_logp": -0.0016997874481603503,
+      "mean_abs_logp_diff": 0.04377017344813794,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 213
+        }
+      ],
+      "artifact_bytes": 173660,
+      "table_bytes": 63244,
+      "relative_write_error": [
+        0.021661967039108276,
+        0.042618248611688614,
+        0.02401149645447731,
+        0.03422899544239044
+      ]
+    },
+    "norm_q2": {
+      "n": 384,
+      "hits": 205,
+      "hard_hits": 80,
+      "distinct_hits": 125,
+      "gained": 1,
+      "lost": 8,
+      "changed": 13,
+      "accuracy": 0.5338541666666666,
+      "delta": -0.018229166666666668,
+      "paired_95": [
+        -0.033854166666666664,
+        -0.005208333333333333
+      ],
+      "mean_logp": -4.47753374860622,
+      "delta_logp": -0.1105686993105337,
+      "mean_abs_logp_diff": 0.13013013533782214,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 205
+        }
+      ],
+      "artifact_bytes": 136572,
+      "table_bytes": 26156,
+      "relative_write_error": [
+        0.1678391396999359,
+        0.31530052423477173,
+        0.17603644728660583,
+        0.2510758638381958
+      ]
+    },
+    "projection_q2": {
+      "n": 384,
+      "hits": 213,
+      "hard_hits": 83,
+      "distinct_hits": 130,
+      "gained": 3,
+      "lost": 2,
+      "changed": 9,
+      "accuracy": 0.5546875,
+      "delta": 0.0026041666666666665,
+      "paired_95": [
+        -0.005208333333333333,
+        0.013020833333333334
+      ],
+      "mean_logp": -4.404006789593647,
+      "delta_logp": -0.037041740297960736,
+      "mean_abs_logp_diff": 0.09280814490436266,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 213
+        }
+      ],
+      "artifact_bytes": 136572,
+      "table_bytes": 26156,
+      "relative_write_error": [
+        0.17851747572422028,
+        0.33183807134628296,
+        0.18455810844898224,
+        0.2632827162742615
+      ]
+    },
+    "norm_q3": {
+      "n": 384,
+      "hits": 209,
+      "hard_hits": 81,
+      "distinct_hits": 128,
+      "gained": 1,
+      "lost": 4,
+      "changed": 10,
+      "accuracy": 0.5442708333333334,
+      "delta": -0.0078125,
+      "paired_95": [
+        -0.018229166666666668,
+        0.0026041666666666665
+      ],
+      "mean_logp": -4.3995739138918,
+      "delta_logp": -0.03260886459611356,
+      "mean_abs_logp_diff": 0.06227977115971347,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 209
+        }
+      ],
+      "artifact_bytes": 148892,
+      "table_bytes": 38476,
+      "relative_write_error": [
+        0.08831305801868439,
+        0.1660659909248352,
+        0.09292375296354294,
+        0.13154232501983643
+      ]
+    },
+    "projection_q3": {
+      "n": 384,
+      "hits": 213,
+      "hard_hits": 82,
+      "distinct_hits": 131,
+      "gained": 3,
+      "lost": 2,
+      "changed": 16,
+      "accuracy": 0.5546875,
+      "delta": 0.0026041666666666665,
+      "paired_95": [
+        -0.0078125,
+        0.015625
+      ],
+      "mean_logp": -4.3762181023291005,
+      "delta_logp": -0.009253053033413986,
+      "mean_abs_logp_diff": 0.0566584412396575,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 213
+        }
+      ],
+      "artifact_bytes": 148892,
+      "table_bytes": 38476,
+      "relative_write_error": [
+        0.08975385129451752,
+        0.1684192419052124,
+        0.09415311366319656,
+        0.13322237133979797
+      ]
+    },
+    "norm_q4": {
+      "n": 384,
+      "hits": 213,
+      "hard_hits": 81,
+      "distinct_hits": 132,
+      "gained": 2,
+      "lost": 1,
+      "changed": 9,
+      "accuracy": 0.5546875,
+      "delta": 0.0026041666666666665,
+      "paired_95": [
+        -0.005208333333333333,
+        0.013020833333333334
+      ],
+      "mean_logp": -4.3788447849219665,
+      "delta_logp": -0.011879735626280308,
+      "mean_abs_logp_diff": 0.047397442472477756,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 213
+        }
+      ],
+      "artifact_bytes": 161244,
+      "table_bytes": 50828,
+      "relative_write_error": [
+        0.04373830184340477,
+        0.08445385098457336,
+        0.04733195900917053,
+        0.06760961562395096
+      ]
+    },
+    "projection_q4": {
+      "n": 384,
+      "hits": 213,
+      "hard_hits": 81,
+      "distinct_hits": 132,
+      "gained": 4,
+      "lost": 3,
+      "changed": 11,
+      "accuracy": 0.5546875,
+      "delta": 0.0026041666666666665,
+      "paired_95": [
+        -0.010416666666666666,
+        0.018229166666666668
+      ],
+      "mean_logp": -4.373704639379866,
+      "delta_logp": -0.006739590084180236,
+      "mean_abs_logp_diff": 0.04668814432807267,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 213
+        }
+      ],
+      "artifact_bytes": 161244,
+      "table_bytes": 50828,
+      "relative_write_error": [
+        0.043920814990997314,
+        0.08475635945796967,
+        0.04749848321080208,
+        0.06783683598041534
+      ]
+    },
+    "norm_q5": {
+      "n": 384,
+      "hits": 215,
+      "hard_hits": 83,
+      "distinct_hits": 132,
+      "gained": 4,
+      "lost": 1,
+      "changed": 8,
+      "accuracy": 0.5598958333333334,
+      "delta": 0.0078125,
+      "paired_95": [
+        -0.005208333333333333,
+        0.0234375
+      ],
+      "mean_logp": -4.367070253783216,
+      "delta_logp": -0.00010520448752989371,
+      "mean_abs_logp_diff": 0.04253673324516664,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 215
+        }
+      ],
+      "artifact_bytes": 173660,
+      "table_bytes": 63244,
+      "relative_write_error": [
+        0.021669190376996994,
+        0.042630527168512344,
+        0.024017129093408585,
+        0.03423449024558067
+      ]
+    },
+    "projection_q5": {
+      "n": 384,
+      "hits": 215,
+      "hard_hits": 84,
+      "distinct_hits": 131,
+      "gained": 3,
+      "lost": 0,
+      "changed": 9,
+      "accuracy": 0.5598958333333334,
+      "delta": 0.0078125,
+      "paired_95": [
+        0.0,
+        0.018229166666666668
+      ],
+      "mean_logp": -4.3698337726527825,
+      "delta_logp": -0.0028687233570963144,
+      "mean_abs_logp_diff": 0.04507913261962434,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 215
+        }
+      ],
+      "artifact_bytes": 173660,
+      "table_bytes": 63244,
+      "relative_write_error": [
+        0.021691594272851944,
+        0.0426722913980484,
+        0.024037620052695274,
+        0.03426273167133331
+      ]
+    },
+    "norm_mix_4_5_3_2": {
+      "n": 384,
+      "hits": 215,
+      "hard_hits": 82,
+      "distinct_hits": 133,
+      "gained": 4,
+      "lost": 1,
+      "changed": 10,
+      "accuracy": 0.5598958333333334,
+      "delta": 0.0078125,
+      "paired_95": [
+        -0.0026041666666666665,
+        0.0234375
+      ],
+      "mean_logp": -4.370288998276616,
+      "delta_logp": -0.0033239489809299507,
+      "mean_abs_logp_diff": 0.054133181421396635,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 215
+        }
+      ],
+      "artifact_bytes": 155092,
+      "table_bytes": 44676,
+      "relative_write_error": [
+        0.04373830184340477,
+        0.042630527168512344,
+        0.09292375296354294,
+        0.2510758638381958
+      ]
+    },
+    "projection_mix_4_5_3_2": {
+      "n": 384,
+      "hits": 217,
+      "hard_hits": 83,
+      "distinct_hits": 134,
+      "gained": 6,
+      "lost": 1,
+      "changed": 9,
+      "accuracy": 0.5651041666666666,
+      "delta": 0.013020833333333334,
+      "paired_95": [
+        -0.0026041666666666665,
+        0.03125
+      ],
+      "mean_logp": -4.371527078949536,
+      "delta_logp": -0.004562029653849701,
+      "mean_abs_logp_diff": 0.05357061516648779,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 217
+        }
+      ],
+      "artifact_bytes": 155092,
+      "table_bytes": 44676,
+      "relative_write_error": [
+        0.043920814990997314,
+        0.0426722913980484,
+        0.09415311366319656,
+        0.2632827162742615
+      ]
+    }
+  }
+}

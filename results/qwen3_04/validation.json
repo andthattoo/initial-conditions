@@ -1,0 +1,252 @@
+{
+  "n": 384,
+  "groups": 96,
+  "rows": {
+    "stored": {
+      "n": 384,
+      "hits": 213,
+      "hard_hits": 82,
+      "distinct_hits": 131,
+      "gained": 0,
+      "lost": 0,
+      "changed": 0,
+      "accuracy": 0.5546875,
+      "delta": 0.0,
+      "paired_95": [
+        0.0,
+        0.0
+      ],
+      "mean_logp": -4.3686648367438465,
+      "delta_logp": 0.0,
+      "mean_abs_logp_diff": 0.0,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 213
+        }
+      ],
+      "standalone": 383,
+      "shared": 191,
+      "shared_n": 192,
+      "changed_recall": 0,
+      "recall_won": 0,
+      "recall_lost": 0,
+      "competitor_changed": 0,
+      "duplicate_hits": 384,
+      "age_mae": 0.27164309720198315,
+      "age_vs_base": 0.0,
+      "relative_write_error": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seconds_memory": 1.8119999999998981
+    },
+    "fourier": {
+      "n": 384,
+      "hits": 193,
+      "hard_hits": 61,
+      "distinct_hits": 132,
+      "gained": 2,
+      "lost": 22,
+      "changed": 44,
+      "accuracy": 0.5026041666666666,
+      "delta": -0.052083333333333336,
+      "paired_95": [
+        -0.08333333333333333,
+        -0.0234375
+      ],
+      "mean_logp": -4.82467935482661,
+      "delta_logp": -0.4560145180827628,
+      "mean_abs_logp_diff": 0.4844955430210878,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 193
+        }
+      ],
+      "standalone": 283,
+      "shared": 91,
+      "shared_n": 192,
+      "changed_recall": 101,
+      "recall_won": 0,
+      "recall_lost": 100,
+      "competitor_changed": 16,
+      "duplicate_hits": 384,
+      "age_mae": 8.159960087388754,
+      "age_vs_base": 8.30564022064209,
+      "relative_write_error": [
+        0.29494044184684753,
+        0.48258447647094727,
+        0.25493526458740234,
+        0.32765817642211914
+      ],
+      "seconds_memory": 2.188000000000102
+    },
+    "poly31": {
+      "n": 384,
+      "hits": 214,
+      "hard_hits": 82,
+      "distinct_hits": 132,
+      "gained": 2,
+      "lost": 1,
+      "changed": 6,
+      "accuracy": 0.5572916666666666,
+      "delta": 0.0026041666666666665,
+      "paired_95": [
+        -0.005208333333333333,
+        0.013020833333333334
+      ],
+      "mean_logp": -4.366284610199121,
+      "delta_logp": 0.002380226544725398,
+      "mean_abs_logp_diff": 0.04428507368235538,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 214
+        }
+      ],
+      "standalone": 384,
+      "shared": 192,
+      "shared_n": 192,
+      "changed_recall": 1,
+      "recall_won": 1,
+      "recall_lost": 0,
+      "competitor_changed": 0,
+      "duplicate_hits": 384,
+      "age_mae": 0.21619133154551187,
+      "age_vs_base": 0.34314441680908203,
+      "relative_write_error": [
+        0.02343214489519596,
+        0.0375966839492321,
+        0.018216323107481003,
+        0.026408229023218155
+      ],
+      "seconds_memory": 2.0780000000013388
+    },
+    "perm31": {
+      "n": 384,
+      "hits": 214,
+      "hard_hits": 82,
+      "distinct_hits": 132,
+      "gained": 2,
+      "lost": 1,
+      "changed": 6,
+      "accuracy": 0.5572916666666666,
+      "delta": 0.0026041666666666665,
+      "paired_95": [
+        -0.005208333333333333,
+        0.013020833333333334
+      ],
+      "mean_logp": -4.366284610199121,
+      "delta_logp": 0.002380226544725398,
+      "mean_abs_logp_diff": 0.04428507368235538,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 214
+        }
+      ],
+      "standalone": 384,
+      "shared": 192,
+      "shared_n": 192,
+      "changed_recall": 1,
+      "recall_won": 1,
+      "recall_lost": 0,
+      "competitor_changed": 0,
+      "duplicate_hits": 384,
+      "age_mae": 0.21619133154551187,
+      "age_vs_base": 0.34314441680908203,
+      "relative_write_error": [
+        0.02343214489519596,
+        0.0375966839492321,
+        0.018216323107481003,
+        0.026408229023218155
+      ],
+      "seconds_memory": 1.9680000000007567
+    },
+    "cubic37": {
+      "n": 384,
+      "hits": 213,
+      "hard_hits": 82,
+      "distinct_hits": 131,
+      "gained": 1,
+      "lost": 1,
+      "changed": 7,
+      "accuracy": 0.5546875,
+      "delta": 0.0,
+      "paired_95": [
+        -0.0078125,
+        0.0078125
+      ],
+      "mean_logp": -4.368900716071948,
+      "delta_logp": -0.0002358793281018734,
+      "mean_abs_logp_diff": 0.04407590829456846,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 213
+        }
+      ],
+      "standalone": 384,
+      "shared": 192,
+      "shared_n": 192,
+      "changed_recall": 1,
+      "recall_won": 1,
+      "recall_lost": 0,
+      "competitor_changed": 0,
+      "duplicate_hits": 384,
+      "age_mae": 0.2169018934170405,
+      "age_vs_base": 0.35367000102996826,
+      "relative_write_error": [
+        0.023447217419743538,
+        0.03760600835084915,
+        0.018216025084257126,
+        0.026420241221785545
+      ],
+      "seconds_memory": 2.4840000000003783
+    },
+    "seeded": {
+      "n": 384,
+      "hits": 214,
+      "hard_hits": 83,
+      "distinct_hits": 131,
+      "gained": 1,
+      "lost": 0,
+      "changed": 4,
+      "accuracy": 0.5572916666666666,
+      "delta": 0.0026041666666666665,
+      "paired_95": [
+        0.0,
+        0.0078125
+      ],
+      "mean_logp": -4.3683811618636055,
+      "delta_logp": 0.0002836748802413543,
+      "mean_abs_logp_diff": 0.03352793934755027,
+      "group_blocks": [
+        {
+          "n": 384,
+          "hits": 214
+        }
+      ],
+      "standalone": 383,
+      "shared": 191,
+      "shared_n": 192,
+      "changed_recall": 0,
+      "recall_won": 0,
+      "recall_lost": 0,
+      "competitor_changed": 0,
+      "duplicate_hits": 384,
+      "age_mae": 0.26790300011634827,
+      "age_vs_base": 0.03301187977194786,
+      "relative_write_error": [
+        0.00024519022554159164,
+        0.0001486415130784735,
+        0.00014582804578822106,
+        0.00020539177057798952
+      ],
+      "seconds_memory": 1.8119999999998981
+    }
+  }
+}
