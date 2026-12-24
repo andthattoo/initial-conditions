@@ -10,3 +10,5 @@ studies/oscillator-programs/results/** -text
 *.phs binary
 *.lr binary
 *.state binary
+studies/homogeneous-lattice/results/** -text
+*.f32 binary

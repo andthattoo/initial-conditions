@@ -1,0 +1,97 @@
+{
+  "config": {
+    "patch": 4,
+    "channels": 128,
+    "learned": 112,
+    "ticks": 7,
+    "gain": 1.4,
+    "rule_seed": 28001
+  },
+  "seed": 28101,
+  "batch": 128,
+  "warmup_steps": 4,
+  "steps": 4000,
+  "lr": 0.04,
+  "augment": 0.65,
+  "learned": 5488,
+  "bytes": 21952,
+  "sha256": "6d7a773c2e85c43673db5a145984c576532c4eb1af98d8651d03a32f9f1c2701",
+  "kernel_sha256": "1ddafd07e44563620e717e0f41bd2ee481c0b866372670a689546547ad09a6c3",
+  "train": 50000,
+  "validation": 10000,
+  "mnist_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "torch": "2.8.0+cu128",
+  "numpy": "2.3.5",
+  "device": "NVIDIA GeForce RTX 5080",
+  "history": [
+    {
+      "step": 0,
+      "correct": 1032,
+      "n": 10000,
+      "loss": 4.747771263122559
+    },
+    {
+      "step": 400,
+      "correct": 9166,
+      "n": 10000,
+      "loss": 0.3045138120651245
+    },
+    {
+      "step": 800,
+      "correct": 9298,
+      "n": 10000,
+      "loss": 0.2647213339805603
+    },
+    {
+      "step": 1200,
+      "correct": 9354,
+      "n": 10000,
+      "loss": 0.2475164532661438
+    },
+    {
+      "step": 1600,
+      "correct": 9360,
+      "n": 10000,
+      "loss": 0.24123406410217285
+    },
+    {
+      "step": 2000,
+      "correct": 9379,
+      "n": 10000,
+      "loss": 0.23275990784168243
+    },
+    {
+      "step": 2400,
+      "correct": 9396,
+      "n": 10000,
+      "loss": 0.22599154710769653
+    },
+    {
+      "step": 2800,
+      "correct": 9414,
+      "n": 10000,
+      "loss": 0.22373110055923462
+    },
+    {
+      "step": 3200,
+      "correct": 9423,
+      "n": 10000,
+      "loss": 0.22174149751663208
+    },
+    {
+      "step": 3600,
+      "correct": 9429,
+      "n": 10000,
+      "loss": 0.2193928211927414
+    },
+    {
+      "step": 4000,
+      "correct": 9442,
+      "n": 10000,
+      "loss": 0.21918348968029022
+    }
+  ],
+  "selected_step": 4000,
+  "selected_correct": 9442,
+  "seconds": 10.156106800000998
+}

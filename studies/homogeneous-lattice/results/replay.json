@@ -1,0 +1,20 @@
+{
+  "fine64": {
+    "n": 10000,
+    "fp32_correct": 9710,
+    "fp64_correct": 9710,
+    "different": 0
+  },
+  "compact12": {
+    "n": 10000,
+    "fp32_correct": 9113,
+    "fp64_correct": 9113,
+    "different": 0
+  },
+  "pixel": {
+    "n": 10000,
+    "fp32_correct": 9476,
+    "fp64_correct": 9476,
+    "different": 0
+  }
+}

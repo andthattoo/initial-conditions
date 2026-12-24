@@ -1,0 +1,97 @@
+{
+  "config": {
+    "patch": 2,
+    "channels": 64,
+    "learned": 60,
+    "ticks": 11,
+    "gain": 1.5,
+    "rule_seed": 28001
+  },
+  "seed": 28101,
+  "batch": 128,
+  "warmup_steps": 4,
+  "steps": 6500,
+  "lr": 0.032,
+  "augment": 0.8,
+  "learned": 11760,
+  "bytes": 47040,
+  "sha256": "dd958daa81f00fd3037443ed480a279c0c816ba20f17ec2a225f93dfdca087c8",
+  "kernel_sha256": "a96446b0223f7de10b6f86fe2157aa1730f466c6e4dd5051e0d8ab4a5de5f61a",
+  "train": 50000,
+  "validation": 10000,
+  "mnist_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "torch": "2.8.0+cu128",
+  "numpy": "2.3.5",
+  "device": "NVIDIA GeForce RTX 5080",
+  "history": [
+    {
+      "step": 0,
+      "correct": 1245,
+      "n": 10000,
+      "loss": 4.951968193054199
+    },
+    {
+      "step": 650,
+      "correct": 9494,
+      "n": 10000,
+      "loss": 0.18232080340385437
+    },
+    {
+      "step": 1300,
+      "correct": 9576,
+      "n": 10000,
+      "loss": 0.15493834018707275
+    },
+    {
+      "step": 1950,
+      "correct": 9607,
+      "n": 10000,
+      "loss": 0.1445196270942688
+    },
+    {
+      "step": 2600,
+      "correct": 9647,
+      "n": 10000,
+      "loss": 0.1331435590982437
+    },
+    {
+      "step": 3250,
+      "correct": 9665,
+      "n": 10000,
+      "loss": 0.12824778258800507
+    },
+    {
+      "step": 3900,
+      "correct": 9673,
+      "n": 10000,
+      "loss": 0.12529736757278442
+    },
+    {
+      "step": 4550,
+      "correct": 9692,
+      "n": 10000,
+      "loss": 0.12000983953475952
+    },
+    {
+      "step": 5200,
+      "correct": 9708,
+      "n": 10000,
+      "loss": 0.11394160240888596
+    },
+    {
+      "step": 5850,
+      "correct": 9718,
+      "n": 10000,
+      "loss": 0.11394072324037552
+    },
+    {
+      "step": 6500,
+      "correct": 9708,
+      "n": 10000,
+      "loss": 0.11380339413881302
+    }
+  ],
+  "selected_step": 5850,
+  "selected_correct": 9718,
+  "seconds": 21.998698899988085
+}

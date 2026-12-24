@@ -1,0 +1,103 @@
+{
+  "selected": {
+    "primary": "fine64",
+    "compact": "compact12",
+    "one_pixel_per_site": "pixel",
+    "one_pixel_compact": "pixel784",
+    "matched_large": "fine",
+    "matched_small": "fine784"
+  },
+  "repeats": [
+    "fine64",
+    "compact12"
+  ],
+  "repeat_seeds": [
+    [
+      28002,
+      28102
+    ],
+    [
+      28003,
+      28103
+    ]
+  ],
+  "primary_seeds": [
+    28001,
+    28101
+  ],
+  "criteria": "Maximum validation count, then fewer trained values, then name",
+  "validation": {
+    "compact": {
+      "correct": 8819,
+      "learned": 784,
+      "selected_step": 4000,
+      "sha256": "dfe21a6b5229b0ac1dc62e9babac7564147914bc317719de833d4c27da82b23a"
+    },
+    "wide": {
+      "correct": 9319,
+      "learned": 2352,
+      "selected_step": 3600,
+      "sha256": "e7a73ddf447c132611031bc3a37f066470c246d878b90a7d0c1ec33d7ad78189"
+    },
+    "wide128": {
+      "correct": 9442,
+      "learned": 5488,
+      "selected_step": 4000,
+      "sha256": "6d7a773c2e85c43673db5a145984c576532c4eb1af98d8651d03a32f9f1c2701"
+    },
+    "fine": {
+      "correct": 9491,
+      "learned": 5488,
+      "selected_step": 3500,
+      "sha256": "3c3e4d71496049d472966409007d7fc35f15fa9c69f83b909e213fcc097ba865"
+    },
+    "fine784": {
+      "correct": 8546,
+      "learned": 784,
+      "selected_step": 3500,
+      "sha256": "6a8ba9ae66decbf83acf24cbb0f4630f9da49033c58f4e0362bf6ab3d51d52b4"
+    },
+    "slow": {
+      "correct": 8377,
+      "learned": 784,
+      "selected_step": 3150,
+      "sha256": "8261efa8dec1005b6ad3ece61f170fe42ca632b712ac611fa82de4f3c81aee7f"
+    },
+    "fast": {
+      "correct": 8954,
+      "learned": 784,
+      "selected_step": 3500,
+      "sha256": "c3cc29bb05d502e5b94945fe593d1e3b56b4b64e7f2b254fe3767f5991e6fe42"
+    },
+    "small32": {
+      "correct": 8928,
+      "learned": 784,
+      "selected_step": 4400,
+      "sha256": "ed80dda58c7953930fea3e757b10c1dcdc4d48ca8c6da0b87aa67a490fd35350"
+    },
+    "compact12": {
+      "correct": 9082,
+      "learned": 784,
+      "selected_step": 5500,
+      "sha256": "3de1cf7cf640f618730597ba489cb0d478aab6e042e455666983381a9f6515aa"
+    },
+    "fine64": {
+      "correct": 9718,
+      "learned": 11760,
+      "selected_step": 5850,
+      "sha256": "dd958daa81f00fd3037443ed480a279c0c816ba20f17ec2a225f93dfdca087c8"
+    },
+    "pixel": {
+      "correct": 9442,
+      "learned": 11760,
+      "selected_step": 3420,
+      "sha256": "3e3a5474f196e93668c1ed5c75d3b340469d5f80fb677549977c1532c8e1fe83"
+    },
+    "pixel784": {
+      "correct": 7170,
+      "learned": 784,
+      "selected_step": 2880,
+      "sha256": "9f92ea532c2a2eb47cfb921e84ac5163a4f7d0eb6f1248e455d53a28214fdec8"
+    }
+  }
+}

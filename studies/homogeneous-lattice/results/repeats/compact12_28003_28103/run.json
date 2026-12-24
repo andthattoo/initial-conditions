@@ -1,0 +1,97 @@
+{
+  "config": {
+    "patch": 4,
+    "channels": 64,
+    "learned": 16,
+    "ticks": 12,
+    "gain": 1.55,
+    "rule_seed": 28003
+  },
+  "seed": 28103,
+  "batch": 128,
+  "warmup_steps": 4,
+  "steps": 5500,
+  "lr": 0.04,
+  "augment": 0.6,
+  "learned": 784,
+  "bytes": 3136,
+  "sha256": "73f1d418edca0e8a3beab6ad28a82e093b15a79870c908f5d46fb6f238d1426f",
+  "kernel_sha256": "ee921c2d6242581b0d440ccf83d9ac04889dec8d2b5252690ac7d2e3fdc7c06e",
+  "train": 50000,
+  "validation": 10000,
+  "mnist_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "torch": "2.8.0+cu128",
+  "numpy": "2.3.5",
+  "device": "NVIDIA GeForce RTX 5080",
+  "history": [
+    {
+      "step": 0,
+      "correct": 902,
+      "n": 10000,
+      "loss": 4.753424167633057
+    },
+    {
+      "step": 550,
+      "correct": 8562,
+      "n": 10000,
+      "loss": 0.4702519476413727
+    },
+    {
+      "step": 1100,
+      "correct": 8904,
+      "n": 10000,
+      "loss": 0.37240928411483765
+    },
+    {
+      "step": 1650,
+      "correct": 9059,
+      "n": 10000,
+      "loss": 0.3313013017177582
+    },
+    {
+      "step": 2200,
+      "correct": 9106,
+      "n": 10000,
+      "loss": 0.3117051124572754
+    },
+    {
+      "step": 2750,
+      "correct": 9137,
+      "n": 10000,
+      "loss": 0.3014261722564697
+    },
+    {
+      "step": 3300,
+      "correct": 9143,
+      "n": 10000,
+      "loss": 0.300961434841156
+    },
+    {
+      "step": 3850,
+      "correct": 9141,
+      "n": 10000,
+      "loss": 0.29789555072784424
+    },
+    {
+      "step": 4400,
+      "correct": 9162,
+      "n": 10000,
+      "loss": 0.2919427752494812
+    },
+    {
+      "step": 4950,
+      "correct": 9164,
+      "n": 10000,
+      "loss": 0.2913547456264496
+    },
+    {
+      "step": 5500,
+      "correct": 9169,
+      "n": 10000,
+      "loss": 0.29086533188819885
+    }
+  ],
+  "selected_step": 5500,
+  "selected_correct": 9169,
+  "seconds": 7.831368200000725
+}

@@ -1,0 +1,97 @@
+{
+  "config": {
+    "patch": 2,
+    "channels": 64,
+    "learned": 60,
+    "ticks": 11,
+    "gain": 1.5,
+    "rule_seed": 28003
+  },
+  "seed": 28103,
+  "batch": 128,
+  "warmup_steps": 4,
+  "steps": 6500,
+  "lr": 0.032,
+  "augment": 0.8,
+  "learned": 11760,
+  "bytes": 47040,
+  "sha256": "1411a0481ee603ac8018b607637571c322ea32de9c49e46cf0b54b39d8fd828b",
+  "kernel_sha256": "dc6c39fa5ada9851654428e949b5af794e175da68de7b50c5c31c8b4ed8d1aba",
+  "train": 50000,
+  "validation": 10000,
+  "mnist_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "torch": "2.8.0+cu128",
+  "numpy": "2.3.5",
+  "device": "NVIDIA GeForce RTX 5080",
+  "history": [
+    {
+      "step": 0,
+      "correct": 1012,
+      "n": 10000,
+      "loss": 5.1292290687561035
+    },
+    {
+      "step": 650,
+      "correct": 9571,
+      "n": 10000,
+      "loss": 0.16122062504291534
+    },
+    {
+      "step": 1300,
+      "correct": 9620,
+      "n": 10000,
+      "loss": 0.1365659385919571
+    },
+    {
+      "step": 1950,
+      "correct": 9662,
+      "n": 10000,
+      "loss": 0.12713254988193512
+    },
+    {
+      "step": 2600,
+      "correct": 9699,
+      "n": 10000,
+      "loss": 0.11634001135826111
+    },
+    {
+      "step": 3250,
+      "correct": 9699,
+      "n": 10000,
+      "loss": 0.1132897436618805
+    },
+    {
+      "step": 3900,
+      "correct": 9715,
+      "n": 10000,
+      "loss": 0.11141373217105865
+    },
+    {
+      "step": 4550,
+      "correct": 9715,
+      "n": 10000,
+      "loss": 0.10786493122577667
+    },
+    {
+      "step": 5200,
+      "correct": 9729,
+      "n": 10000,
+      "loss": 0.10356149822473526
+    },
+    {
+      "step": 5850,
+      "correct": 9724,
+      "n": 10000,
+      "loss": 0.10346317291259766
+    },
+    {
+      "step": 6500,
+      "correct": 9720,
+      "n": 10000,
+      "loss": 0.10411381721496582
+    }
+  ],
+  "selected_step": 5200,
+  "selected_correct": 9729,
+  "seconds": 35.089498699991964
+}

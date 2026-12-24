@@ -1,0 +1,97 @@
+{
+  "config": {
+    "patch": 2,
+    "channels": 64,
+    "learned": 60,
+    "ticks": 11,
+    "gain": 1.5,
+    "rule_seed": 28002
+  },
+  "seed": 28102,
+  "batch": 128,
+  "warmup_steps": 4,
+  "steps": 6500,
+  "lr": 0.032,
+  "augment": 0.8,
+  "learned": 11760,
+  "bytes": 47040,
+  "sha256": "debd9afd8d52e4bded2e989e6c6e01d9a5f8c8b9c0bea6c4b2eac40e31a6decd",
+  "kernel_sha256": "95d510d792a50badde13f4a8c0e94baffb68cdc237f1590ce6d99682d6edd66d",
+  "train": 50000,
+  "validation": 10000,
+  "mnist_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "torch": "2.8.0+cu128",
+  "numpy": "2.3.5",
+  "device": "NVIDIA GeForce RTX 5080",
+  "history": [
+    {
+      "step": 0,
+      "correct": 778,
+      "n": 10000,
+      "loss": 5.511860370635986
+    },
+    {
+      "step": 650,
+      "correct": 9463,
+      "n": 10000,
+      "loss": 0.20189706981182098
+    },
+    {
+      "step": 1300,
+      "correct": 9544,
+      "n": 10000,
+      "loss": 0.16889850795269012
+    },
+    {
+      "step": 1950,
+      "correct": 9597,
+      "n": 10000,
+      "loss": 0.15489448606967926
+    },
+    {
+      "step": 2600,
+      "correct": 9619,
+      "n": 10000,
+      "loss": 0.14585427939891815
+    },
+    {
+      "step": 3250,
+      "correct": 9642,
+      "n": 10000,
+      "loss": 0.13823069632053375
+    },
+    {
+      "step": 3900,
+      "correct": 9659,
+      "n": 10000,
+      "loss": 0.1359245777130127
+    },
+    {
+      "step": 4550,
+      "correct": 9673,
+      "n": 10000,
+      "loss": 0.13007107377052307
+    },
+    {
+      "step": 5200,
+      "correct": 9656,
+      "n": 10000,
+      "loss": 0.13000839948654175
+    },
+    {
+      "step": 5850,
+      "correct": 9689,
+      "n": 10000,
+      "loss": 0.12606312334537506
+    },
+    {
+      "step": 6500,
+      "correct": 9690,
+      "n": 10000,
+      "loss": 0.12522263824939728
+    }
+  ],
+  "selected_step": 6500,
+  "selected_correct": 9690,
+  "seconds": 43.016601499999524
+}
