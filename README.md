@@ -18,13 +18,13 @@ We trained three classifiers that share the same fixed image-processing circuit.
 
 The conversion is reversible in exact arithmetic. Both representations use **3,840 bytes per task** in FP32, excluding the shared machine. Floating-point scores differ slightly. A separate compression experiment stored all three programs in **3,404 bytes total**. It kept the three accuracy scores at or above their baselines while changing 317 individual predictions.
 
-[Read the study](studies/oscillator-programs/README.md) · [See the derivation](studies/oscillator-programs/EXPERIMENT_27.md) · [Inspect the compression results](studies/oscillator-programs/EXPERIMENT_26.md) · [Run the demo](studies/oscillator-programs/demo.py)
+[Read the study](studies/oscillator-programs/README.md) · [See the derivation](studies/oscillator-programs/reports/EXPERIMENT_27.md) · [Inspect the compression results](studies/oscillator-programs/reports/EXPERIMENT_26.md) · [Run the demo](studies/oscillator-programs/src/demo.py)
 
 ## Research index
 
 | Study | Question | Where to start |
 |---|---|---|
-| [Oscillator programs](studies/oscillator-programs/README.md) | How much of a learned computation can we recover, compress and move into the initial state? | [Exact extraction](studies/oscillator-programs/EXPERIMENT_21.md) and [three shared programs](studies/oscillator-programs/EXPERIMENT_25.md) |
+| [Oscillator programs](studies/oscillator-programs/README.md) | How much of a learned computation can we recover, compress and move into the initial state? | [Exact extraction](studies/oscillator-programs/reports/EXPERIMENT_21.md) and [three shared programs](studies/oscillator-programs/reports/EXPERIMENT_25.md) |
 | [Spin recovery](studies/spin-recovery/README.md) | Can a single trajectory reveal hidden sites, their connections and a memory law? | [Worked derivation](studies/spin-recovery/README.md#extracting-the-lattice) and [NumPy experiment](studies/spin-recovery/spin_recovery.py) |
 
 Each study keeps its own methods, evidence and limitations together. Experiment numbers stay stable so the reports, programs and saved results can refer to each other.
@@ -45,8 +45,8 @@ Activate the environment with `./.venv/Scripts/Activate.ps1` in PowerShell or `s
 python -m pip install -r requirements.txt
 python studies/spin-recovery/spin_recovery.py
 cd studies/oscillator-programs
-python demo.py
-python -m unittest discover -p "test_*.py"
+python src/demo.py
+python -m unittest discover -s src -p "test_*.py"
 ```
 
 The demo compares two ways of running the same three programs on two synthetic images. For the official datasets and the complete evaluation procedure, see [Reproducing the experiments](studies/oscillator-programs/README.md#reproducing-the-experiments). The [spin study](studies/spin-recovery/README.md#reproduction) can also run with NumPy alone.
