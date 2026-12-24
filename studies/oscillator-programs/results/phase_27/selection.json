@@ -1,0 +1,12 @@
+{
+  "states": {
+    "mnist": "391c242563144d5eca8aac1ef7180aba13e479d12ce0c5625f7f3be46fe808a5",
+    "fashion": "1f75fd0e36e7c760dea6141c46f5d2c46f0db0badcaf03bb47a810acb071dc5e",
+    "kmnist": "5d9b06f3287484f3b7a8d0351e28a93afa1a3c3c8321b73dfffe847074c554b9"
+  },
+  "basis": "05f08c9a2e778e95d5ed9e53176f5bc2f34a7d824dfa61a869feef48c947894f",
+  "source": "dfd25ecb9ce712dad49e0145e0efaaa41f0a4da3590365e8da15d8245cf34db7",
+  "primary": "stream64",
+  "pairs": 5,
+  "fresh": false
+}

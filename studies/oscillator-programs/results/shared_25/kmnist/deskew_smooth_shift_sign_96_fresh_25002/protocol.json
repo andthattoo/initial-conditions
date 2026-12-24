@@ -1,0 +1,12 @@
+{
+  "seed": 25002,
+  "task": "kmnist",
+  "initial_sha256": "5efacd56842df205e2727f3cd0f49a33668491e22543f7a7649f07ec20d4a18b",
+  "gains_sha256": "9a08b8e80dcf0ed56fd8cac45b6f0db1bce73cf494324644a1422a8d3d695917",
+  "reference": "deskew_smooth_shift_sign_96_fresh_24014",
+  "train_curve_sha256": "94d87d8a23760c094296bd21b0ae8c7315d3985178dd9cbf63b3c0982109154b",
+  "train_archives": {
+    "train-images-idx3-ubyte.gz": "51467d22d8cc72929e2a028a0428f2086b092bb31cfb79c69cc0a90ce135fde4",
+    "train-labels-idx1-ubyte.gz": "e38f9ebcd0f3ebcdec7fc8eabdcdaef93bb0df8ea12bee65224341c8183d8e17"
+  }
+}

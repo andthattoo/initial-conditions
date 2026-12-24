@@ -1,0 +1,5 @@
+{
+  "selected.flw": "Augmented / 96 terms / 12b",
+  "faithful.flw": "Distilled / 128 terms / 16b",
+  "augmented.flw": "Augmented / 128 terms / 16b"
+}

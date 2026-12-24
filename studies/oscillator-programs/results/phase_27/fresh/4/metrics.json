@@ -1,0 +1,98 @@
+{
+  "states": {
+    "mnist": "3117cff93beccd2956efe41393015d16f9fc05609d1f0d76d3b5a2c6e200648a",
+    "fashion": "b379f8a147f195def75844c340c75e5aed2feb3127f311473c0ed4409f46f3c5",
+    "kmnist": "cd9a2180c200f1354d2a63a0ca7d932d759936a39488094fe58af9178c653ccf"
+  },
+  "basis": "05f08c9a2e778e95d5ed9e53176f5bc2f34a7d824dfa61a869feef48c947894f",
+  "source": "dfd25ecb9ce712dad49e0145e0efaaa41f0a4da3590365e8da15d8245cf34db7",
+  "primary": "stream64",
+  "pairs": 4,
+  "fresh": true,
+  "runs": {
+    "mnist": {
+      "reference": 9914,
+      "state_bytes": 3072,
+      "stream64": {
+        "correct": 9898,
+        "n": 10000,
+        "changes": 99,
+        "max_abs_logit": 16.939812594832876,
+        "relative_logit_l2": 0.6374746538864177,
+        "changes_even": 51,
+        "changes_odd": 48,
+        "relative_state_drift": 9.839889929219384e-12,
+        "max_state_drift": 1.2962617090828132e-12,
+        "ticks_per_run": 100000,
+        "elapsed_seconds": 15.847
+      },
+      "parallel32": {
+        "correct": 9898,
+        "n": 10000,
+        "changes": 99,
+        "max_abs_logit": 16.93980598449707,
+        "relative_logit_l2": 0.6374746594467956,
+        "changes_even": 51,
+        "changes_odd": 48,
+        "ticks_per_run": 10,
+        "elapsed_seconds": 0.528
+      }
+    },
+    "fashion": {
+      "reference": 8616,
+      "state_bytes": 3072,
+      "stream64": {
+        "correct": 8483,
+        "n": 10000,
+        "changes": 974,
+        "max_abs_logit": 14.001270982921259,
+        "relative_logit_l2": 0.47137407112911484,
+        "changes_even": 467,
+        "changes_odd": 507,
+        "relative_state_drift": 9.70525590015479e-12,
+        "max_state_drift": 1.2952902639362662e-12,
+        "ticks_per_run": 100000,
+        "elapsed_seconds": 8.775
+      },
+      "parallel32": {
+        "correct": 8483,
+        "n": 10000,
+        "changes": 974,
+        "max_abs_logit": 14.001279830932617,
+        "relative_logit_l2": 0.4713741094524251,
+        "changes_even": 467,
+        "changes_odd": 507,
+        "ticks_per_run": 10,
+        "elapsed_seconds": 0.41
+      }
+    },
+    "kmnist": {
+      "reference": 8716,
+      "state_bytes": 3072,
+      "stream64": {
+        "correct": 8536,
+        "n": 10000,
+        "changes": 1469,
+        "max_abs_logit": 15.570757621338675,
+        "relative_logit_l2": 0.7067531819410965,
+        "changes_even": 715,
+        "changes_odd": 754,
+        "relative_state_drift": 9.708110532838701e-12,
+        "max_state_drift": 1.496663903921558e-12,
+        "ticks_per_run": 100000,
+        "elapsed_seconds": 8.676
+      },
+      "parallel32": {
+        "correct": 8536,
+        "n": 10000,
+        "changes": 1469,
+        "max_abs_logit": 15.570765972137451,
+        "relative_logit_l2": 0.7067531761101515,
+        "changes_even": 715,
+        "changes_odd": 754,
+        "ticks_per_run": 10,
+        "elapsed_seconds": 3.11
+      }
+    }
+  }
+}

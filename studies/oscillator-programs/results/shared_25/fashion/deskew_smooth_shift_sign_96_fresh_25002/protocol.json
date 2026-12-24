@@ -1,0 +1,12 @@
+{
+  "seed": 25002,
+  "task": "fashion",
+  "initial_sha256": "5efacd56842df205e2727f3cd0f49a33668491e22543f7a7649f07ec20d4a18b",
+  "gains_sha256": "2ddda9f5d79b2287a91b53ccd732dff504bab5b922b3a7533e0408691bd9edce",
+  "reference": "deskew_smooth_shift_sign_96_fresh_24014",
+  "train_curve_sha256": "807990149a4b6f0f025802abb9931ca32c5f0c249062b2775b01375f2cb76c32",
+  "train_archives": {
+    "train-images-idx3-ubyte.gz": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+    "train-labels-idx1-ubyte.gz": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845"
+  }
+}

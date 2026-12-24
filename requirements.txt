@@ -1,5 +1,1 @@
-# Tested with CPython 3.12 and the CUDA 12.8 torch wheel.
-torch==2.8.0
-transformers==4.57.3
-numpy==2.3.5
-threadpoolctl==3.6.0
+-r studies/oscillator-programs/requirements.txt

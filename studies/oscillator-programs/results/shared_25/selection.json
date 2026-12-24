@@ -1,0 +1,86 @@
+{
+  "recipe": {
+    "arch": "deskew_smooth_shift",
+    "kind": "sign",
+    "rank": 96,
+    "init": "fresh",
+    "steps": 17500,
+    "batch": 192,
+    "lr": 0.039,
+    "augmentation": 0.75,
+    "warp": 0.5,
+    "warmup_steps": 5,
+    "train": 50000,
+    "validation": 10000,
+    "trained": 960,
+    "basis_values": 6144,
+    "basis_hash": "05f08c9a2e778e95d5ed9e53176f5bc2f34a7d824dfa61a869feef48c947894f"
+  },
+  "primary_seed": 24014,
+  "views": 1,
+  "runs": [
+    {
+      "task": "mnist",
+      "seed": 24014,
+      "primary": true,
+      "selected_step": 17500,
+      "gains_sha256": "610440eb64d90e5435b312b0feb006b27b1b0b766369bb1650c693f2dc2635bd",
+      "validation_correct": 9915
+    },
+    {
+      "task": "fashion",
+      "seed": 24014,
+      "primary": true,
+      "selected_step": 17500,
+      "gains_sha256": "7cc55dbca0f30e86bd0037fe4ed5a90e70e46c65e4dbc59f6f577f042d12a421",
+      "validation_correct": 8675
+    },
+    {
+      "task": "fashion",
+      "seed": 25001,
+      "primary": false,
+      "selected_step": 17500,
+      "gains_sha256": "8af32e4740b92aa65d2c9055c570d2df96989c584ae85148dda88e8c48147104",
+      "validation_correct": 8609
+    },
+    {
+      "task": "fashion",
+      "seed": 25002,
+      "primary": false,
+      "selected_step": 17500,
+      "gains_sha256": "2ddda9f5d79b2287a91b53ccd732dff504bab5b922b3a7533e0408691bd9edce",
+      "validation_correct": 8634
+    },
+    {
+      "task": "kmnist",
+      "seed": 24014,
+      "primary": true,
+      "selected_step": 14000,
+      "gains_sha256": "695a4d1012cab6619be1043696748d3c18d399f2a923d3deaf540ca0edc0a0dc",
+      "validation_correct": 9518
+    },
+    {
+      "task": "kmnist",
+      "seed": 25001,
+      "primary": false,
+      "selected_step": 15750,
+      "gains_sha256": "4e2856ae174e09a78cb001e4b696e46579eebd2b510b535898a0da92550e485f",
+      "validation_correct": 9512
+    },
+    {
+      "task": "kmnist",
+      "seed": 25002,
+      "primary": false,
+      "selected_step": 12250,
+      "gains_sha256": "9a08b8e80dcf0ed56fd8cac45b6f0db1bce73cf494324644a1422a8d3d695917",
+      "validation_correct": 9473
+    }
+  ],
+  "programs_order": [
+    "mnist",
+    "fashion",
+    "kmnist"
+  ],
+  "programs_sha256": "dfd25ecb9ce712dad49e0145e0efaaa41f0a4da3590365e8da15d8245cf34db7",
+  "programs_bytes": 11520
+}

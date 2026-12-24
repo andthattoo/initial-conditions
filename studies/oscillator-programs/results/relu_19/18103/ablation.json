@@ -1,0 +1,28 @@
+{
+  "before": {
+    "stage": 2,
+    "probes": 206,
+    "patches": 109,
+    "covered": 1005,
+    "queries": 26085
+  },
+  "after": {
+    "stage": 5,
+    "probes": 14,
+    "patches": 121,
+    "covered": 1017,
+    "queries": 28967
+  },
+  "fresh": {
+    "inputs": 4096,
+    "differing_vectors": 0,
+    "max_abs": 0.0,
+    "relative": 0.0
+  },
+  "targeted": {
+    "inputs": 12,
+    "differing_vectors": 12,
+    "max_abs": 0.0006274512494255902,
+    "relative": 0.0001490228848083901
+  }
+}

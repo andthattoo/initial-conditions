@@ -1,0 +1,79 @@
+[
+  {
+    "seed": 18102,
+    "certified": false,
+    "stage": "audit",
+    "unseen": [
+      [
+        4,
+        31
+      ],
+      [
+        23,
+        11
+      ],
+      [
+        23,
+        21
+      ],
+      [
+        23,
+        29
+      ],
+      [
+        23,
+        31
+      ],
+      [
+        24,
+        31
+      ],
+      [
+        25,
+        31
+      ],
+      [
+        28,
+        29
+      ],
+      [
+        30,
+        15
+      ],
+      [
+        30,
+        18
+      ],
+      [
+        30,
+        31
+      ],
+      [
+        31,
+        18
+      ],
+      [
+        31,
+        21
+      ],
+      [
+        31,
+        29
+      ],
+      [
+        31,
+        31
+      ]
+    ],
+    "patches": 116,
+    "failure": "No proof obtained, exact coefficient check failed",
+    "queries": 60881
+  },
+  {
+    "seed": 18103,
+    "certified": false,
+    "stage": "collection",
+    "failure": "Incomplete or ambiguous interior scan: {'path': 280, 'events': 21, 'clean': 21, 'normals': 32, 'rays': 31, 'queries': 113013}",
+    "queries": 113013
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "name": "deskew_shift_sign_80_fresh_24015",
+  "arch": "deskew_shift",
+  "kind": "sign",
+  "rank": 80,
+  "init": "fresh",
+  "seed": 24015,
+  "trained": 800,
+  "basis_values": 5120,
+  "basis_hash": "5efc7f4c4e9b9fbafa09820ab67e2bb86c97e0da266c72172a93a95f50582e24",
+  "steps": 28500,
+  "warmup_steps": 5,
+  "batch": 192,
+  "lr": 0.038,
+  "augmentation": 0.85,
+  "warp": 0.0,
+  "train": 50000,
+  "validation": 10000,
+  "validation_correct": 9869,
+  "selected_step": 19950,
+  "history": [
+    {
+      "step": 0,
+      "correct": 1070,
+      "loss": 7.349318027496338
+    },
+    {
+      "step": 2850,
+      "correct": 9819,
+      "loss": 0.0610932782292366
+    },
+    {
+      "step": 5700,
+      "correct": 9823,
+      "loss": 0.05531781166791916
+    },
+    {
+      "step": 8550,
+      "correct": 9840,
+      "loss": 0.050642095506191254
+    },
+    {
+      "step": 11400,
+      "correct": 9843,
+      "loss": 0.05081776902079582
+    },
+    {
+      "step": 14250,
+      "correct": 9863,
+      "loss": 0.04880589619278908
+    },
+    {
+      "step": 17100,
+      "correct": 9862,
+      "loss": 0.04582757502794266
+    },
+    {
+      "step": 19950,
+      "correct": 9869,
+      "loss": 0.04656562954187393
+    },
+    {
+      "step": 22800,
+      "correct": 9862,
+      "loss": 0.04657376557588577
+    },
+    {
+      "step": 25650,
+      "correct": 9863,
+      "loss": 0.04605693370103836
+    },
+    {
+      "step": 28500,
+      "correct": 9860,
+      "loss": 0.04708768054842949
+    }
+  ]
+}

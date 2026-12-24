@@ -1,0 +1,26 @@
+[
+  {
+    "seed": 18101,
+    "certified": true,
+    "stage": "complete",
+    "unseen": [],
+    "patches": 84,
+    "directly_observed": 1024,
+    "invisible": [],
+    "queries": 35769
+  },
+  {
+    "seed": 18102,
+    "certified": false,
+    "stage": "collection",
+    "failure": "Incomplete or ambiguous interior scan: {'path': 120, 'events': 16, 'clean': 15, 'normals': 32, 'rays': 31, 'queries': 47653}",
+    "queries": 47653
+  },
+  {
+    "seed": 18103,
+    "certified": false,
+    "stage": "collection",
+    "failure": "Incomplete or ambiguous interior scan: {'path': 120, 'events': 18, 'clean': 18, 'normals': 32, 'rays': 29, 'queries': 42717}",
+    "queries": 42717
+  }
+]

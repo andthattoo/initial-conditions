@@ -1,0 +1,507 @@
+{
+  "data_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "rows": [
+    {
+      "name": "deskew_local_random_96_fresh_24012",
+      "arch": "deskew_local",
+      "kind": "random",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "9d7f1c98b220bf0ed8e4cf119f2d4349430acd7609f831a9240f48a6993d96a9",
+      "validation": {
+        "correct": 9862,
+        "total": 10000,
+        "loss": 0.04679465293884277,
+        "training_checkpoint_correct": 9863
+      }
+    },
+    {
+      "name": "deskew_local_random_96_fresh_24012",
+      "arch": "deskew_local",
+      "kind": "random",
+      "policy": "nine",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "9d7f1c98b220bf0ed8e4cf119f2d4349430acd7609f831a9240f48a6993d96a9",
+      "validation": {
+        "correct": 9904,
+        "total": 10000,
+        "loss": 0.034484077244997025
+      }
+    },
+    {
+      "name": "deskew_shift_random_96_fresh_24013",
+      "arch": "deskew_shift",
+      "kind": "random",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "37166cbeb6590b57d294257432ec76fc838576a8dec94842a4df1cd38cd2dc5d",
+      "validation": {
+        "correct": 9893,
+        "total": 10000,
+        "loss": 0.04032950475811958,
+        "training_checkpoint_correct": 9893
+      }
+    },
+    {
+      "name": "deskew_shift_random_96_fresh_24013",
+      "arch": "deskew_shift",
+      "kind": "random",
+      "policy": "nine",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "37166cbeb6590b57d294257432ec76fc838576a8dec94842a4df1cd38cd2dc5d",
+      "validation": {
+        "correct": 9913,
+        "total": 10000,
+        "loss": 0.031535446643829346
+      }
+    },
+    {
+      "name": "deskew_shift_sign_80_fresh_24015",
+      "arch": "deskew_shift",
+      "kind": "sign",
+      "policy": "single",
+      "gains": 800,
+      "inherited": 0,
+      "sha256": "796bd33a98a7ea39fb17b0380a28d91d0fd45b0695787b0e41315790aea9e70f",
+      "validation": {
+        "correct": 9869,
+        "total": 10000,
+        "loss": 0.046599093824625015,
+        "training_checkpoint_correct": 9869
+      }
+    },
+    {
+      "name": "deskew_shift_sign_80_fresh_24015",
+      "arch": "deskew_shift",
+      "kind": "sign",
+      "policy": "nine",
+      "gains": 800,
+      "inherited": 0,
+      "sha256": "796bd33a98a7ea39fb17b0380a28d91d0fd45b0695787b0e41315790aea9e70f",
+      "validation": {
+        "correct": 9897,
+        "total": 10000,
+        "loss": 0.03599003329873085
+      }
+    },
+    {
+      "name": "deskew_shift_sign_96_fresh_24012",
+      "arch": "deskew_shift",
+      "kind": "sign",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "e6e27bc50ece43278c9a9c98cc4b7baf52c6dd748a545d760f4d9aba80fe71c4",
+      "validation": {
+        "correct": 9878,
+        "total": 10000,
+        "loss": 0.040568310767412186,
+        "training_checkpoint_correct": 9878
+      }
+    },
+    {
+      "name": "deskew_shift_sign_96_fresh_24012",
+      "arch": "deskew_shift",
+      "kind": "sign",
+      "policy": "nine",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "e6e27bc50ece43278c9a9c98cc4b7baf52c6dd748a545d760f4d9aba80fe71c4",
+      "validation": {
+        "correct": 9892,
+        "total": 10000,
+        "loss": 0.03476725146174431
+      }
+    },
+    {
+      "name": "deskew_shift_sign_96_fresh_24013",
+      "arch": "deskew_shift",
+      "kind": "sign",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "8e6e6c8247417fa22482d9827cc5e7195147afff390d43b2cb78dbc157899b5a",
+      "validation": {
+        "correct": 9898,
+        "total": 10000,
+        "loss": 0.03596600145101547,
+        "training_checkpoint_correct": 9898
+      }
+    },
+    {
+      "name": "deskew_shift_sign_96_fresh_24013",
+      "arch": "deskew_shift",
+      "kind": "sign",
+      "policy": "nine",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "8e6e6c8247417fa22482d9827cc5e7195147afff390d43b2cb78dbc157899b5a",
+      "validation": {
+        "correct": 9926,
+        "total": 10000,
+        "loss": 0.02738436497747898
+      }
+    },
+    {
+      "name": "deskew_shift_sign_96_fresh_24014",
+      "arch": "deskew_shift",
+      "kind": "sign",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "4a13663f910e91d044dee95072e29cfe32673712ccb1b60b08ccab7610268f59",
+      "validation": {
+        "correct": 9907,
+        "total": 10000,
+        "loss": 0.03518528863787651,
+        "training_checkpoint_correct": 9907
+      }
+    },
+    {
+      "name": "deskew_shift_sign_96_fresh_24014",
+      "arch": "deskew_shift",
+      "kind": "sign",
+      "policy": "nine",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "4a13663f910e91d044dee95072e29cfe32673712ccb1b60b08ccab7610268f59",
+      "validation": {
+        "correct": 9911,
+        "total": 10000,
+        "loss": 0.027959154918789864
+      }
+    },
+    {
+      "name": "deskew_shift_sign_96_fresh_24015",
+      "arch": "deskew_shift",
+      "kind": "sign",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "bff80f27b1f5af31ecb2fee6fc9bd34b0e8a8d9354879bc66830cb8d245645a2",
+      "validation": {
+        "correct": 9897,
+        "total": 10000,
+        "loss": 0.03818056732416153,
+        "training_checkpoint_correct": 9897
+      }
+    },
+    {
+      "name": "deskew_shift_sign_96_fresh_24015",
+      "arch": "deskew_shift",
+      "kind": "sign",
+      "policy": "nine",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "bff80f27b1f5af31ecb2fee6fc9bd34b0e8a8d9354879bc66830cb8d245645a2",
+      "validation": {
+        "correct": 9906,
+        "total": 10000,
+        "loss": 0.03035595640540123
+      }
+    },
+    {
+      "name": "deskew_smooth_shift_sign_96_fresh_24014",
+      "arch": "deskew_smooth_shift",
+      "kind": "sign",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "610440eb64d90e5435b312b0feb006b27b1b0b766369bb1650c693f2dc2635bd",
+      "validation": {
+        "correct": 9915,
+        "total": 10000,
+        "loss": 0.030534988269209862,
+        "training_checkpoint_correct": 9915
+      }
+    },
+    {
+      "name": "deskew_smooth_shift_sign_96_fresh_24014",
+      "arch": "deskew_smooth_shift",
+      "kind": "sign",
+      "policy": "nine",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "610440eb64d90e5435b312b0feb006b27b1b0b766369bb1650c693f2dc2635bd",
+      "validation": {
+        "correct": 9921,
+        "total": 10000,
+        "loss": 0.027040299028158188
+      }
+    },
+    {
+      "name": "deskew_smooth_shift_sign_96_fresh_24016",
+      "arch": "deskew_smooth_shift",
+      "kind": "sign",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "6b85c55f1d33ae0e742e120c53b81a52ae7a1cc79136dc49880458ea3970feee",
+      "validation": {
+        "correct": 9909,
+        "total": 10000,
+        "loss": 0.02859986573457718,
+        "training_checkpoint_correct": 9909
+      }
+    },
+    {
+      "name": "deskew_smooth_shift_sign_96_fresh_24016",
+      "arch": "deskew_smooth_shift",
+      "kind": "sign",
+      "policy": "nine",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "6b85c55f1d33ae0e742e120c53b81a52ae7a1cc79136dc49880458ea3970feee",
+      "validation": {
+        "correct": 9918,
+        "total": 10000,
+        "loss": 0.026636937633156776
+      }
+    },
+    {
+      "name": "flat_analytic_80_fresh_24011",
+      "arch": "flat",
+      "kind": "analytic",
+      "policy": "single",
+      "gains": 800,
+      "inherited": 0,
+      "sha256": "fdfec0af4e13e2cc63aff26da724523ea2e4d90bebf89c5e37ae4e89c9a62863",
+      "validation": {
+        "correct": 9448,
+        "total": 10000,
+        "loss": 0.19594234228134155,
+        "training_checkpoint_correct": 9448
+      }
+    },
+    {
+      "name": "flat_analytic_96_fresh_24011",
+      "arch": "flat",
+      "kind": "analytic",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "bc4990b12415a31995b77b0fe3309dd78275b8276a4fe4642743e8e0e8a3ab0a",
+      "validation": {
+        "correct": 9443,
+        "total": 10000,
+        "loss": 0.1877562552690506,
+        "training_checkpoint_correct": 9443
+      }
+    },
+    {
+      "name": "flat_learned_80_fresh_24011",
+      "arch": "flat",
+      "kind": "learned",
+      "policy": "single",
+      "gains": 800,
+      "inherited": 5120,
+      "sha256": "d6ec93a8115e24ee0af2119d9cbe92e95cd6bf1b05a8d86544a50b79955308f6",
+      "validation": {
+        "correct": 9360,
+        "total": 10000,
+        "loss": 0.21845248341560364,
+        "training_checkpoint_correct": 9360
+      }
+    },
+    {
+      "name": "flat_learned_80_warm_24011",
+      "arch": "flat",
+      "kind": "learned",
+      "policy": "single",
+      "gains": 800,
+      "inherited": 5120,
+      "sha256": "e808d14855ab3f2f580670e38db5eb2196991d1005582071f6b2380cb0e03620",
+      "validation": {
+        "correct": 9776,
+        "total": 10000,
+        "loss": 0.07560097426176071,
+        "training_checkpoint_correct": 9776
+      }
+    },
+    {
+      "name": "flat_learned_96_fresh_24011",
+      "arch": "flat",
+      "kind": "learned",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 6144,
+      "sha256": "25a7831413a6a73219a877d1feac4d70da19dc5f56dbeae08fd695b9b820a7ef",
+      "validation": {
+        "correct": 9378,
+        "total": 10000,
+        "loss": 0.20368342101573944,
+        "training_checkpoint_correct": 9378
+      }
+    },
+    {
+      "name": "flat_learned_96_warm_24011",
+      "arch": "flat",
+      "kind": "learned",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 6144,
+      "sha256": "3317b882f8b89cf5e675934a711ef71fedd4ab61a2cb74444e7a3ab770daf765",
+      "validation": {
+        "correct": 9789,
+        "total": 10000,
+        "loss": 0.0697866678237915,
+        "training_checkpoint_correct": 9789
+      }
+    },
+    {
+      "name": "flat_random_80_fresh_24011",
+      "arch": "flat",
+      "kind": "random",
+      "policy": "single",
+      "gains": 800,
+      "inherited": 0,
+      "sha256": "db3d6b42e8cea0b823f1031c49ac1db1f99632c13f3aff17e608d40825486304",
+      "validation": {
+        "correct": 9387,
+        "total": 10000,
+        "loss": 0.21680746972560883,
+        "training_checkpoint_correct": 9387
+      }
+    },
+    {
+      "name": "flat_random_96_fresh_24011",
+      "arch": "flat",
+      "kind": "random",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "706b350371f6079017f5d5a116022f7445b891916df498a454e5627050ca9c5b",
+      "validation": {
+        "correct": 9471,
+        "total": 10000,
+        "loss": 0.18403469026088715,
+        "training_checkpoint_correct": 9471
+      }
+    },
+    {
+      "name": "local_sign_96_fresh_24011",
+      "arch": "local",
+      "kind": "sign",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "955937f0e59a425bdd65d5f088359c6e7ef62c2e6ad59b24180adba8912bbb01",
+      "validation": {
+        "correct": 9824,
+        "total": 10000,
+        "loss": 0.056264087557792664,
+        "training_checkpoint_correct": 9824
+      }
+    },
+    {
+      "name": "local_sign_96_fresh_24011",
+      "arch": "local",
+      "kind": "sign",
+      "policy": "nine",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "955937f0e59a425bdd65d5f088359c6e7ef62c2e6ad59b24180adba8912bbb01",
+      "validation": {
+        "correct": 9873,
+        "total": 10000,
+        "loss": 0.043388210237026215
+      }
+    },
+    {
+      "name": "shift_analytic_96_fresh_24011",
+      "arch": "shift",
+      "kind": "analytic",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "9d2a2e467881fdf81ce9571494afe4cd89f3727214b6499353f2f4f6f8b8bfc2",
+      "validation": {
+        "correct": 9818,
+        "total": 10000,
+        "loss": 0.05662708729505539,
+        "training_checkpoint_correct": 9819
+      }
+    },
+    {
+      "name": "shift_analytic_96_fresh_24011",
+      "arch": "shift",
+      "kind": "analytic",
+      "policy": "nine",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "9d2a2e467881fdf81ce9571494afe4cd89f3727214b6499353f2f4f6f8b8bfc2",
+      "validation": {
+        "correct": 9876,
+        "total": 10000,
+        "loss": 0.041189033538103104
+      }
+    },
+    {
+      "name": "shift_random_96_fresh_24010",
+      "arch": "shift",
+      "kind": "random",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "e213f38b6ae907571862666772f341f74b21b3cf9e4b76edb2744b50538a7d98",
+      "validation": {
+        "correct": 9782,
+        "total": 10000,
+        "loss": 0.0710897371172905,
+        "training_checkpoint_correct": 9784
+      }
+    },
+    {
+      "name": "shift_random_96_fresh_24010",
+      "arch": "shift",
+      "kind": "random",
+      "policy": "nine",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "e213f38b6ae907571862666772f341f74b21b3cf9e4b76edb2744b50538a7d98",
+      "validation": {
+        "correct": 9841,
+        "total": 10000,
+        "loss": 0.0572442002594471
+      }
+    },
+    {
+      "name": "shift_random_96_fresh_24011",
+      "arch": "shift",
+      "kind": "random",
+      "policy": "single",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "bda7e15e97b83ca8183d16493a763107c9acb985eca062ba8345d96ec9db1e82",
+      "validation": {
+        "correct": 9867,
+        "total": 10000,
+        "loss": 0.04865320399403572,
+        "training_checkpoint_correct": 9867
+      }
+    },
+    {
+      "name": "shift_random_96_fresh_24011",
+      "arch": "shift",
+      "kind": "random",
+      "policy": "nine",
+      "gains": 960,
+      "inherited": 0,
+      "sha256": "bda7e15e97b83ca8183d16493a763107c9acb985eca062ba8345d96ec9db1e82",
+      "validation": {
+        "correct": 9888,
+        "total": 10000,
+        "loss": 0.038559239357709885
+      }
+    }
+  ],
+  "winner": [
+    "deskew_shift_sign_96_fresh_24013",
+    "nine"
+  ],
+  "single": "deskew_smooth_shift_sign_96_fresh_24014"
+}

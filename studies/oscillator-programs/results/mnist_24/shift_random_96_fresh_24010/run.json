@@ -1,0 +1,77 @@
+{
+  "name": "shift_random_96_fresh_24010",
+  "arch": "shift",
+  "kind": "random",
+  "rank": 96,
+  "init": "fresh",
+  "seed": 24010,
+  "trained": 960,
+  "basis_values": 6144,
+  "basis_hash": "d34b70be33fc2d8e329bc792764afee657a51501157aa0f28f636daff7b735e8",
+  "steps": 3500,
+  "warmup_steps": 5,
+  "batch": 192,
+  "lr": 0.05,
+  "augmentation": 0.9,
+  "train": 50000,
+  "validation": 10000,
+  "validation_correct": 9784,
+  "selected_step": 3500,
+  "history": [
+    {
+      "step": 0,
+      "correct": 1030,
+      "loss": 6.616934299468994
+    },
+    {
+      "step": 350,
+      "correct": 9512,
+      "loss": 0.16728442907333374
+    },
+    {
+      "step": 700,
+      "correct": 9683,
+      "loss": 0.11311711370944977
+    },
+    {
+      "step": 1050,
+      "correct": 9724,
+      "loss": 0.09564561396837234
+    },
+    {
+      "step": 1400,
+      "correct": 9740,
+      "loss": 0.09021551162004471
+    },
+    {
+      "step": 1750,
+      "correct": 9756,
+      "loss": 0.0852140411734581
+    },
+    {
+      "step": 2100,
+      "correct": 9773,
+      "loss": 0.07744589447975159
+    },
+    {
+      "step": 2450,
+      "correct": 9782,
+      "loss": 0.0757027119398117
+    },
+    {
+      "step": 2800,
+      "correct": 9778,
+      "loss": 0.07443789392709732
+    },
+    {
+      "step": 3150,
+      "correct": 9781,
+      "loss": 0.07234102487564087
+    },
+    {
+      "step": 3500,
+      "correct": 9784,
+      "loss": 0.07108142226934433
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "runtime_sha256": "5dcff86649ed8d5640edd8cf00228000ff9e1c3d97350b1b6f0c0e2ea753b67a",
+  "precision": "float32",
+  "batch": 128,
+  "runs": {
+    "mnist": {
+      "compiled": {
+        "correct": 9914,
+        "changes_from_full": 0,
+        "changes_from_joint8": 7,
+        "sha256": "391c242563144d5eca8aac1ef7180aba13e479d12ce0c5625f7f3be46fe808a5"
+      },
+      "from_joint8": {
+        "correct": 9917,
+        "changes_from_full": 7,
+        "changes_from_joint8": 0,
+        "sha256": "b876cb954a818063273d3b63e308919b409837f44af51b9d61e87111a5c8135b"
+      },
+      "states8": {
+        "correct": 9911,
+        "changes_from_full": 7,
+        "changes_from_joint8": 12,
+        "sha256": "eb5c534f54f66cbfdf8f22d79fd9439c77c203ecb7cda054fd08c1f15e986e6a"
+      }
+    },
+    "fashion": {
+      "compiled": {
+        "correct": 8616,
+        "changes_from_full": 0,
+        "changes_from_joint8": 197,
+        "sha256": "1f75fd0e36e7c760dea6141c46f5d2c46f0db0badcaf03bb47a810acb071dc5e"
+      },
+      "from_joint8": {
+        "correct": 8618,
+        "changes_from_full": 197,
+        "changes_from_joint8": 0,
+        "sha256": "2d920998029889c5ebaa616759be734879c62b2d00620839454bf792d2714756"
+      },
+      "states8": {
+        "correct": 8623,
+        "changes_from_full": 93,
+        "changes_from_joint8": 205,
+        "sha256": "eb5c534f54f66cbfdf8f22d79fd9439c77c203ecb7cda054fd08c1f15e986e6a"
+      }
+    },
+    "kmnist": {
+      "compiled": {
+        "correct": 8716,
+        "changes_from_full": 0,
+        "changes_from_joint8": 113,
+        "sha256": "5d9b06f3287484f3b7a8d0351e28a93afa1a3c3c8321b73dfffe847074c554b9"
+      },
+      "from_joint8": {
+        "correct": 8717,
+        "changes_from_full": 113,
+        "changes_from_joint8": 0,
+        "sha256": "d6b962f5a87ee2b0ff5bbf77da44f21d636f5d0f7c84bed5f7126e00dffb6ada"
+      },
+      "states8": {
+        "correct": 8701,
+        "changes_from_full": 120,
+        "changes_from_joint8": 174,
+        "sha256": "eb5c534f54f66cbfdf8f22d79fd9439c77c203ecb7cda054fd08c1f15e986e6a"
+      }
+    }
+  }
+}

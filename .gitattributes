@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+# The artifacts include checksummed JSON with byte-exact line endings.
+studies/oscillator-programs/results/** -text
+*.npz binary
+*.gz binary
+*.flw binary
+*.bin binary
+*.phs binary
+*.lr binary
+*.state binary

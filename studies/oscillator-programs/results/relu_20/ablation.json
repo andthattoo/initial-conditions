@@ -1,0 +1,21 @@
+{
+  "cutoff_queries": 49538,
+  "newly_identified": [
+    [
+      28,
+      17
+    ]
+  ],
+  "fresh": {
+    "inputs": 4096,
+    "differing_vectors": 0,
+    "max_abs": 0.0,
+    "relative": 0.0
+  },
+  "challenge": {
+    "inputs": 4,
+    "differing_vectors": 1,
+    "max_abs": 1.4184401420257333e-06,
+    "relative": 6.293099463176859e-06
+  }
+}

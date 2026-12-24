@@ -1,0 +1,246 @@
+{
+  "ranks": {
+    "patch": {
+      "rank": 96,
+      "minimum": 19.92079587328853,
+      "maximum": 35.44039108674126
+    },
+    "hidden": {
+      "rank": 96,
+      "minimum": 23.827465706949475,
+      "maximum": 39.373820133817
+    },
+    "readout": {
+      "rank": 96,
+      "minimum": 8.887484632082069,
+      "maximum": 25.51094293952657
+    },
+    "class_differences": {
+      "rank": 96,
+      "minimum": 8.103718868375072,
+      "maximum": 44.392781373079096
+    }
+  },
+  "archives": {
+    "exact": [
+      {
+        "task": "mnist",
+        "changed": 0,
+        "corrected": 0,
+        "lost": 0,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "fashion",
+        "changed": 0,
+        "corrected": 0,
+        "lost": 0,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "kmnist",
+        "changed": 0,
+        "corrected": 0,
+        "lost": 0,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      }
+    ],
+    "row9": [
+      {
+        "task": "mnist",
+        "changed": 6,
+        "corrected": 3,
+        "lost": 3,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "fashion",
+        "changed": 61,
+        "corrected": 32,
+        "lost": 18,
+        "other_wrong": 11,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "kmnist",
+        "changed": 78,
+        "corrected": 38,
+        "lost": 23,
+        "other_wrong": 17,
+        "standalone_vs_primary": 0
+      }
+    ],
+    "row12": [
+      {
+        "task": "mnist",
+        "changed": 1,
+        "corrected": 1,
+        "lost": 0,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "fashion",
+        "changed": 6,
+        "corrected": 3,
+        "lost": 2,
+        "other_wrong": 1,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "kmnist",
+        "changed": 11,
+        "corrected": 5,
+        "lost": 4,
+        "other_wrong": 2,
+        "standalone_vs_primary": 0
+      }
+    ],
+    "row18": [
+      {
+        "task": "mnist",
+        "changed": 0,
+        "corrected": 0,
+        "lost": 0,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "fashion",
+        "changed": 0,
+        "corrected": 0,
+        "lost": 0,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "kmnist",
+        "changed": 0,
+        "corrected": 0,
+        "lost": 0,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      }
+    ],
+    "seed13": [
+      {
+        "task": "mnist",
+        "changed": 0,
+        "corrected": 0,
+        "lost": 0,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "fashion",
+        "changed": 4,
+        "corrected": 0,
+        "lost": 1,
+        "other_wrong": 3,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "kmnist",
+        "changed": 4,
+        "corrected": 3,
+        "lost": 1,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      }
+    ],
+    "seed16": [
+      {
+        "task": "mnist",
+        "changed": 0,
+        "corrected": 0,
+        "lost": 0,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "fashion",
+        "changed": 0,
+        "corrected": 0,
+        "lost": 0,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "kmnist",
+        "changed": 0,
+        "corrected": 0,
+        "lost": 0,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      }
+    ],
+    "joint8": [
+      {
+        "task": "mnist",
+        "changed": 7,
+        "corrected": 5,
+        "lost": 2,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "fashion",
+        "changed": 197,
+        "corrected": 83,
+        "lost": 81,
+        "other_wrong": 33,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "kmnist",
+        "changed": 113,
+        "corrected": 44,
+        "lost": 43,
+        "other_wrong": 26,
+        "standalone_vs_primary": 0
+      }
+    ],
+    "separate8": [
+      {
+        "task": "mnist",
+        "changed": 3,
+        "corrected": 2,
+        "lost": 1,
+        "other_wrong": 0,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "fashion",
+        "changed": 52,
+        "corrected": 22,
+        "lost": 17,
+        "other_wrong": 13,
+        "standalone_vs_primary": 0
+      },
+      {
+        "task": "kmnist",
+        "changed": 63,
+        "corrected": 26,
+        "lost": 18,
+        "other_wrong": 19,
+        "standalone_vs_primary": 0
+      }
+    ]
+  },
+  "shared_table": {
+    "unique_values": 256,
+    "levels_used_by_n": [
+      0,
+      14,
+      35,
+      207
+    ],
+    "on_all_tasks": 207,
+    "indices_at_common_levels": 2721,
+    "same_index_same_coordinate": 0
+  }
+}

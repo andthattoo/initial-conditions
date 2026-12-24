@@ -1,0 +1,203 @@
+{
+  "states": {
+    "mnist": "391c242563144d5eca8aac1ef7180aba13e479d12ce0c5625f7f3be46fe808a5",
+    "fashion": "1f75fd0e36e7c760dea6141c46f5d2c46f0db0badcaf03bb47a810acb071dc5e",
+    "kmnist": "5d9b06f3287484f3b7a8d0351e28a93afa1a3c3c8321b73dfffe847074c554b9"
+  },
+  "basis": "05f08c9a2e778e95d5ed9e53176f5bc2f34a7d824dfa61a869feef48c947894f",
+  "source": "dfd25ecb9ce712dad49e0145e0efaaa41f0a4da3590365e8da15d8245cf34db7",
+  "primary": "stream64",
+  "pairs": 5,
+  "fresh": false,
+  "runs": {
+    "mnist": {
+      "reference": 9914,
+      "state_bytes": 3840,
+      "stream64": {
+        "correct": 9914,
+        "n": 10000,
+        "changes": 0,
+        "max_abs_logit": 7.587522688368153e-05,
+        "relative_logit_l2": 1.91151927697761e-06,
+        "changes_even": 0,
+        "changes_odd": 0,
+        "relative_state_drift": 9.371775391515999e-12,
+        "max_state_drift": 1.0151879337172431e-12,
+        "ticks_per_run": 100000,
+        "elapsed_seconds": 18.45
+      },
+      "parallel32": {
+        "correct": 9914,
+        "n": 10000,
+        "changes": 0,
+        "max_abs_logit": 7.534027099609375e-05,
+        "relative_logit_l2": 2.0396944627898597e-06,
+        "changes_even": 0,
+        "changes_odd": 0,
+        "ticks_per_run": 10,
+        "elapsed_seconds": 3.676
+      },
+      "stream32": {
+        "correct": 9914,
+        "n": 10000,
+        "changes": 0,
+        "max_abs_logit": 0.00022530555725097656,
+        "relative_logit_l2": 8.238264562239449e-06,
+        "changes_even": 0,
+        "changes_odd": 0,
+        "relative_state_drift": 1.8230531395602156e-06,
+        "max_state_drift": 4.731118679046631e-07,
+        "ticks_per_run": 100000,
+        "elapsed_seconds": 8.833
+      },
+      "frozen": {
+        "correct": 935,
+        "n": 10000,
+        "changes": 9064,
+        "max_abs_logit": 34.59666919708252,
+        "relative_logit_l2": 2.0171450617687823,
+        "changes_even": 4548,
+        "changes_odd": 4516,
+        "ticks_per_run": 0,
+        "elapsed_seconds": 1.464
+      },
+      "truncated": {
+        "correct": 1448,
+        "n": 10000,
+        "changes": 8551,
+        "max_abs_logit": 32.54602241516113,
+        "relative_logit_l2": 1.2563241519475903,
+        "changes_even": 4273,
+        "changes_odd": 4278,
+        "ticks_per_run": 10,
+        "elapsed_seconds": 2.298
+      }
+    },
+    "fashion": {
+      "reference": 8616,
+      "state_bytes": 3840,
+      "stream64": {
+        "correct": 8616,
+        "n": 10000,
+        "changes": 0,
+        "max_abs_logit": 6.199658037675526e-05,
+        "relative_logit_l2": 1.607991078373814e-06,
+        "changes_even": 0,
+        "changes_odd": 0,
+        "relative_state_drift": 9.220538299388753e-12,
+        "max_state_drift": 1.1457050586027862e-12,
+        "ticks_per_run": 100000,
+        "elapsed_seconds": 17.456
+      },
+      "parallel32": {
+        "correct": 8616,
+        "n": 10000,
+        "changes": 0,
+        "max_abs_logit": 6.574392318725586e-05,
+        "relative_logit_l2": 1.7381697432559094e-06,
+        "changes_even": 0,
+        "changes_odd": 0,
+        "ticks_per_run": 10,
+        "elapsed_seconds": 2.639
+      },
+      "stream32": {
+        "correct": 8616,
+        "n": 10000,
+        "changes": 0,
+        "max_abs_logit": 0.0001939535140991211,
+        "relative_logit_l2": 6.872858742047963e-06,
+        "changes_even": 0,
+        "changes_odd": 0,
+        "relative_state_drift": 1.8141005284633138e-06,
+        "max_state_drift": 4.6193599700927734e-07,
+        "ticks_per_run": 100000,
+        "elapsed_seconds": 8.078
+      },
+      "frozen": {
+        "correct": 937,
+        "n": 10000,
+        "changes": 9066,
+        "max_abs_logit": 39.54674530029297,
+        "relative_logit_l2": 2.369103980340368,
+        "changes_even": 4533,
+        "changes_odd": 4533,
+        "ticks_per_run": 0,
+        "elapsed_seconds": 2.076
+      },
+      "truncated": {
+        "correct": 1585,
+        "n": 10000,
+        "changes": 8429,
+        "max_abs_logit": 21.394911766052246,
+        "relative_logit_l2": 1.0182194737541541,
+        "changes_even": 4194,
+        "changes_odd": 4235,
+        "ticks_per_run": 10,
+        "elapsed_seconds": 2.63
+      }
+    },
+    "kmnist": {
+      "reference": 8716,
+      "state_bytes": 3840,
+      "stream64": {
+        "correct": 8716,
+        "n": 10000,
+        "changes": 0,
+        "max_abs_logit": 5.846548475751945e-05,
+        "relative_logit_l2": 2.5588782917570534e-06,
+        "changes_even": 0,
+        "changes_odd": 0,
+        "relative_state_drift": 9.31559226757225e-12,
+        "max_state_drift": 1.0329376243234378e-12,
+        "ticks_per_run": 100000,
+        "elapsed_seconds": 17.883
+      },
+      "parallel32": {
+        "correct": 8716,
+        "n": 10000,
+        "changes": 0,
+        "max_abs_logit": 6.437301635742188e-05,
+        "relative_logit_l2": 2.7398014027915335e-06,
+        "changes_even": 0,
+        "changes_odd": 0,
+        "ticks_per_run": 10,
+        "elapsed_seconds": 2.497
+      },
+      "stream32": {
+        "correct": 8716,
+        "n": 10000,
+        "changes": 0,
+        "max_abs_logit": 0.0003330111503601074,
+        "relative_logit_l2": 1.821152951009515e-05,
+        "changes_even": 0,
+        "changes_odd": 0,
+        "relative_state_drift": 2.590286158010713e-06,
+        "max_state_drift": 1.2218952178955078e-06,
+        "ticks_per_run": 100000,
+        "elapsed_seconds": 8.104
+      },
+      "frozen": {
+        "correct": 1272,
+        "n": 10000,
+        "changes": 8819,
+        "max_abs_logit": 39.35515069961548,
+        "relative_logit_l2": 3.3786302751170187,
+        "changes_even": 4398,
+        "changes_odd": 4421,
+        "ticks_per_run": 0,
+        "elapsed_seconds": 2.041
+      },
+      "truncated": {
+        "correct": 1125,
+        "n": 10000,
+        "changes": 8831,
+        "max_abs_logit": 24.4588680267334,
+        "relative_logit_l2": 1.259609981069256,
+        "changes_even": 4438,
+        "changes_odd": 4393,
+        "ticks_per_run": 10,
+        "elapsed_seconds": 2.356
+      }
+    }
+  }
+}

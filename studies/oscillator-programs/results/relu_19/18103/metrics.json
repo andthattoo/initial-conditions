@@ -1,0 +1,407 @@
+{
+  "seed": 18103,
+  "width": 32,
+  "samples": 4096,
+  "test_seed": 19005,
+  "queries": 28967,
+  "certificate": {
+    "first_matched": 32,
+    "second_matched": 32,
+    "third_matched": 32,
+    "third_coefficients": 1017,
+    "first_order": [
+      12,
+      6,
+      22,
+      3,
+      29,
+      17,
+      9,
+      27,
+      13,
+      2,
+      26,
+      5,
+      23,
+      14,
+      20,
+      4,
+      11,
+      0,
+      19,
+      31,
+      7,
+      28,
+      25,
+      18,
+      21,
+      10,
+      8,
+      30,
+      1,
+      24,
+      15,
+      16
+    ],
+    "second_order": [
+      17,
+      9,
+      29,
+      19,
+      15,
+      11,
+      3,
+      18,
+      30,
+      16,
+      13,
+      1,
+      22,
+      27,
+      12,
+      24,
+      2,
+      6,
+      10,
+      5,
+      23,
+      20,
+      31,
+      4,
+      21,
+      26,
+      0,
+      7,
+      14,
+      28,
+      8,
+      25
+    ],
+    "third_order": [
+      1,
+      31,
+      22,
+      28,
+      4,
+      17,
+      18,
+      0,
+      23,
+      13,
+      27,
+      19,
+      24,
+      29,
+      12,
+      10,
+      9,
+      16,
+      25,
+      21,
+      7,
+      20,
+      30,
+      6,
+      8,
+      11,
+      15,
+      2,
+      14,
+      3,
+      5,
+      26
+    ],
+    "replaced_coefficients": 7,
+    "dead": [],
+    "invisible": [
+      {
+        "teacher_row": 6,
+        "recovered_row": 23,
+        "teacher_columns": [
+          1
+        ],
+        "recovered_columns": [
+          11
+        ],
+        "teacher_values": [
+          -0.19871824939306254
+        ],
+        "replacements": [
+          0.0
+        ],
+        "proof": {
+          "verified": true,
+          "cones": [
+            {
+              "row": "replacement",
+              "source": 1,
+              "subsets": 512,
+              "inequalities": 16384,
+              "min_clearance": 1.024952928423261e-06,
+              "lp_calls": 0,
+              "relaxed_positive_terms": 0
+            }
+          ],
+          "subsets": 512,
+          "inequalities": 16384,
+          "lp_calls": 0,
+          "min_clearance": 1.024952928423261e-06,
+          "changed": [
+            1
+          ],
+          "inactive_sources": []
+        }
+      },
+      {
+        "teacher_row": 11,
+        "recovered_row": 25,
+        "teacher_columns": [
+          1
+        ],
+        "recovered_columns": [
+          11
+        ],
+        "teacher_values": [
+          -0.4263929226369171
+        ],
+        "replacements": [
+          0.0
+        ],
+        "proof": {
+          "verified": true,
+          "cones": [
+            {
+              "row": "replacement",
+              "source": 1,
+              "subsets": 2048,
+              "inequalities": 65536,
+              "min_clearance": 7.704285555170952e-07,
+              "lp_calls": 0,
+              "relaxed_positive_terms": 0
+            }
+          ],
+          "subsets": 2048,
+          "inequalities": 65536,
+          "lp_calls": 0,
+          "min_clearance": 7.704285555170952e-07,
+          "changed": [
+            1
+          ],
+          "inactive_sources": []
+        }
+      },
+      {
+        "teacher_row": 14,
+        "recovered_row": 28,
+        "teacher_columns": [
+          1,
+          25
+        ],
+        "recovered_columns": [
+          11,
+          31
+        ],
+        "teacher_values": [
+          -0.15379162068236257,
+          0.08470696524382773
+        ],
+        "replacements": [
+          0.0,
+          0.0
+        ],
+        "proof": {
+          "verified": true,
+          "cones": [
+            {
+              "row": "teacher",
+              "source": 1,
+              "subsets": 256,
+              "inequalities": 8192,
+              "min_clearance": 6.072963300015857e-06,
+              "lp_calls": 0,
+              "relaxed_positive_terms": 0
+            },
+            {
+              "row": "replacement",
+              "source": 1,
+              "subsets": 128,
+              "inequalities": 4096,
+              "min_clearance": 1.0028202807135387e-06,
+              "lp_calls": 0,
+              "relaxed_positive_terms": 0
+            },
+            {
+              "row": "teacher",
+              "source": 25,
+              "subsets": 128,
+              "inequalities": 4096,
+              "min_clearance": 6.636915220307523e-06,
+              "lp_calls": 0,
+              "relaxed_positive_terms": 0
+            },
+            {
+              "row": "replacement",
+              "source": 25,
+              "subsets": 128,
+              "inequalities": 4096,
+              "min_clearance": 5.596653617568122e-07,
+              "lp_calls": 0,
+              "relaxed_positive_terms": 0
+            }
+          ],
+          "subsets": 640,
+          "inequalities": 20480,
+          "lp_calls": 0,
+          "min_clearance": 5.596653617568122e-07,
+          "changed": [
+            1,
+            25
+          ],
+          "inactive_sources": []
+        }
+      },
+      {
+        "teacher_row": 5,
+        "recovered_row": 30,
+        "teacher_columns": [
+          8
+        ],
+        "recovered_columns": [
+          30
+        ],
+        "teacher_values": [
+          -0.1502809688549469
+        ],
+        "replacements": [
+          0.0
+        ],
+        "proof": {
+          "verified": true,
+          "cones": [
+            {
+              "row": "replacement",
+              "source": 8,
+              "subsets": 256,
+              "inequalities": 8192,
+              "min_clearance": 9.817017677994083e-07,
+              "lp_calls": 0,
+              "relaxed_positive_terms": 0
+            }
+          ],
+          "subsets": 256,
+          "inequalities": 8192,
+          "lp_calls": 0,
+          "min_clearance": 9.817017677994083e-07,
+          "changed": [
+            8
+          ],
+          "inactive_sources": []
+        }
+      },
+      {
+        "teacher_row": 26,
+        "recovered_row": 31,
+        "teacher_columns": [
+          1,
+          25
+        ],
+        "recovered_columns": [
+          11,
+          31
+        ],
+        "teacher_values": [
+          0.08560322132226736,
+          -0.009522602786416074
+        ],
+        "replacements": [
+          0.0,
+          0.0
+        ],
+        "proof": {
+          "verified": true,
+          "cones": [
+            {
+              "row": "teacher",
+              "source": 1,
+              "subsets": 32,
+              "inequalities": 1024,
+              "min_clearance": 9.256186698412665e-05,
+              "lp_calls": 0,
+              "relaxed_positive_terms": 0
+            },
+            {
+              "row": "replacement",
+              "source": 1,
+              "subsets": 32,
+              "inequalities": 1024,
+              "min_clearance": 1.0663384058718728e-06,
+              "lp_calls": 0,
+              "relaxed_positive_terms": 0
+            },
+            {
+              "row": "teacher",
+              "source": 25,
+              "subsets": 64,
+              "inequalities": 2048,
+              "min_clearance": 1.7226163141495315e-06,
+              "lp_calls": 0,
+              "relaxed_positive_terms": 0
+            },
+            {
+              "row": "replacement",
+              "source": 25,
+              "subsets": 32,
+              "inequalities": 1024,
+              "min_clearance": 6.24959530477272e-07,
+              "lp_calls": 0,
+              "relaxed_positive_terms": 0
+            }
+          ],
+          "subsets": 160,
+          "inequalities": 5120,
+          "lp_calls": 0,
+          "min_clearance": 6.24959530477272e-07,
+          "changed": [
+            1,
+            25
+          ],
+          "inactive_sources": []
+        }
+      }
+    ],
+    "checked_queries": 28967,
+    "distinct_queries": 28651,
+    "patches_checked": 121,
+    "gates_checked": 7744,
+    "first_positive": true,
+    "examples": 161,
+    "tests": 5152,
+    "mismatches": 0,
+    "random_cases": 64,
+    "boundary_cases": 96,
+    "first_boundaries": 32,
+    "second_boundaries": 32,
+    "third_boundaries": 32,
+    "zero_cases": 1,
+    "ring_ticks": 128,
+    "ring_bytes": 83071
+  },
+  "teacher_task_error": 0.28279783513756923,
+  "teacher_condition": [
+    4.155335901563427,
+    53.86086134002752,
+    106.07573252997551,
+    271.16426816760463
+  ],
+  "linear_error": 0.8845086532709644,
+  "relative_fp64": 4.058403299316149e-15,
+  "relative_fp32": 1.0421331049134786e-06,
+  "max_abs": 9.880984919163893e-15,
+  "scalars": 4096,
+  "period": 492,
+  "bytes": 33512,
+  "no_first": 0.806238168501099,
+  "no_second": 1.7752603358511247,
+  "no_third": 3.5869110221121177,
+  "no_gates": 2.9671256598916576
+}
